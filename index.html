@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When You're the Target</title>
+<title>When You're the Target: rehearse an AI-fake attack</title>
+<meta name="description" content="A free browser exercise that lets small teams rehearse a deepfake attack before it happens for real.">
+<meta property="og:title" content="When You're the Target">
+<meta property="og:description" content="A free browser exercise that lets small teams rehearse a deepfake attack before it happens for real.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +93,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .prep{margin:0;padding-left:20px}.prep li{margin:5px 0}
 .about{background:var(--panel);border-top:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:clamp(20px,3vw,40px)}
-.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
+.about p{margin:0 0 10px}.about li{margin:0 0 6px}.about p.fine{margin:28px 0 0}.about a{color:var(--green);font-weight:600}
+:root[data-theme=dark] .about a{color:#6cc9a5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .about a{color:#6cc9a5}}
 .about h3{font-size:22px;margin-bottom:6px}
 .about ul{padding-left:20px;margin:0}
 .fine{font-size:13px;color:var(--soft);margin-top:24px}
@@ -102,7 +107,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <header class="band">
   <div class="wrap">
     <div>
-      <span class="tag">Prototype · scenario 1 of an open simulator</span>
+      <span class="tag">Prototype</span>
       <h1>When You're the Target</h1>
       <p>Rehearse a deepfake attack on your business before it happens. You are Camille, office manager at Atelier Corvenelle, a 14-person furniture workshop. It's Friday afternoon and Julien, the owner, is at a trade fair in Milan.</p>
     </div>
@@ -136,28 +141,25 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 <section class="band about">
   <div class="wrap">
-    <h2>About this prototype</h2>
+    <h2>About this exercise</h2>
     <div class="cols">
       <div>
-        <h3>The gap</h3>
-        <p>Large companies run red-team drills and crisis rehearsals. Small businesses, associations and co-ops meet a cloned voice or a faked video for the first time when it's real. In practice nobody owns the response: it isn't quite cybersecurity and it isn't quite communications. This simulator lets a team practise the decisions before anyone is under pressure.</p>
+        <h3>Why practise?</h3>
+        <p>A cloned voice or a faked video works by rushing people into a decision. Small teams often have no security or communications staff to turn to when that happens. This exercise gives you a safe place to make those decisions first, with nothing at stake.</p>
       </div>
       <div>
-        <h3>What exists today</h3>
+        <h3>What you'll practise</h3>
         <ul>
-          <li>One scripted scenario that plays out over an hour of game time: a cloned-voice payment request, a spoofed supplier email, a live video call and a colleague who gets targeted too.</li>
-          <li>A walkable office with eight places and people to visit, dozens of choices, a first-hour response phase and a debrief on eight warning signs.</li>
-          <li>Warning signs and debrief text kept as data. The story itself is still written in the code; moving it into separate scenario files is the next step. Runs in a modern browser, with no install and no account, and the page itself collects no data.</li>
+          <li>Spotting the warning signs of an impersonation attempt</li>
+          <li>Checking a request through people and channels you trust</li>
+          <li>Responding in the first hour: evidence, reporting and your team</li>
+          <li>Deciding what to put in place before it happens to you</li>
         </ul>
       </div>
       <div>
-        <h3>Where the fellowship takes it</h3>
-        <ul>
-          <li><b>Live, AI-tailored scenarios:</b> a business enters its own names, suppliers and channels, and the simulator builds a rehearsal around them in the same format the scripted scenarios use.</li>
-          <li>More attack types: fake-review floods, doctored founder videos, forged documents.</li>
-          <li>A facilitator mode so coworking spaces, chambers of commerce and libraries can run free group sessions.</li>
-          <li>English and French, released under an open licence.</li>
-        </ul>
+        <h3>About the project</h3>
+        <p>When You're the Target is an early prototype created by Anna Desmarais, a technology journalist and the founder of SecondLook. It's free to play, with no account needed, and the page itself doesn't collect your data.</p>
+        <p id="repo" hidden><a>See the code or send feedback on GitHub</a></p>
       </div>
     </div>
     <p class="fine">This is a training exercise, not a deepfake detector. Its guidance is general, not legal or financial advice. Outcomes such as money recovered are simplified for the game; in real life recovery is never guaranteed.</p>
@@ -265,7 +267,7 @@ function idle(){
   if(st.phase==="end")return;
   if(st.queue.length){st.queue.shift()();return}
   const near=nearHot(),endO=st.phase==="after"?[{l:"End the exercise",f:endGame}]:[];
-  if(near){show(near.l,"<p>You're next to "+near.l+". Press E, or use the button.</p>",[{l:"Interact with "+near.l,main:1,f:()=>interact(near.id)}].concat(endO));return}
+  if(near){show(near.l,"<p>Press E, or use the button below.</p>",[{l:({desk:"Use your desk",sami:"Talk to Sami",ines:"Talk to Inès",filing:"Open the supplier files",notice:"Read the noticeboard",coffee:"Go into the kitchen",dog:"Say hello to Pistache"})[near.id],main:1,f:()=>interact(near.id)}].concat(endO));return}
   show(st.phase==="after"?"The first hour":"Friday afternoon",st.phase==="after"?"<p>The attack is confirmed. Think about evidence, reporting, your team and anyone else being impersonated. Walk to people and places, or use your phone.</p>":"<p>Walk up to someone or something to interact, or check your phone. Every action costs a few minutes of game time.</p>",st.phase==="after"?[{l:"End the exercise",f:endGame}]:[]);
 }
 function interrupt(fn){st.queue.push(fn)}
@@ -525,6 +527,9 @@ function start(){
     events();idle();cv.focus({preventScroll:true});}}]);
 }
 start();requestAnimationFrame(tick);
+/* On GitHub Pages, link to the repository this page is published from */
+const host=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split("/")[1];
+if(host&&repo){$("repo").hidden=false;$("repo").firstElementChild.href=`https://github.com/${host[1]}/${repo}`}
 }
 </script>
 </body>
