@@ -104,7 +104,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div>
       <span class="tag">Prototype · scenario 1 of an open simulator</span>
       <h1>When You're the Target</h1>
-      <p>Rehearse a deepfake attack on your business before it happens. You are Camille, office manager at Atelier Brume, a 14-person furniture workshop. It's Friday afternoon and Julien, the owner, is at a trade fair in Milan.</p>
+      <p>Rehearse a deepfake attack on your business before it happens. You are Camille, office manager at Atelier Corvenelle, a 14-person furniture workshop. It's Friday afternoon and Julien, the owner, is at a trade fair in Milan.</p>
     </div>
     <p class="who">An open-source project by SecondLook. Fictional business, people, numbers and bank details. About 15 minutes to play.</p>
   </div>
@@ -147,7 +147,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
         <ul>
           <li>One scripted scenario that plays out over an hour of game time: a cloned-voice payment request, a spoofed supplier email, a live video call and a colleague who gets targeted too.</li>
           <li>A walkable office with eight places and people to visit, dozens of choices, a first-hour response phase and a debrief on eight warning signs.</li>
-          <li>Scenario logic kept as data, so new attacks, sectors and languages can be added without rebuilding the game. Runs in any browser, with no install, no account and no data collected.</li>
+          <li>Warning signs and debrief text kept as data. The story itself is still written in the code; moving it into separate scenario files is the next step. Runs in a modern browser, with no install and no account, and the page itself collects no data.</li>
         </ul>
       </div>
       <div>
@@ -199,7 +199,7 @@ function bfs(sx,sy,goals){
 }
 
 /* ---------- content ---------- */
-const ATT="+39 351 555 0182";
+const ATT="+33 6 39 98 01 82";
 const SIGNALS={
  voice:{n:"A familiar voice",w:"Voice cloning needs only a short public sample. Sounding like Julien proves nothing, and you can't count on hearing the fake."},
  channel:{n:"A new number, a new channel",w:"\"My phone died\" moves you off the channel you can check. Verify on a number you already had, never the one that contacted you."},
@@ -207,7 +207,7 @@ const SIGNALS={
  secrecy:{n:"\"Keep this between us\"",w:"Secrecy cuts you off from the colleagues who would spot the problem."},
  payee:{n:"New bank details",w:"A supplier 'changing banks' is the classic sign of payment fraud. Compare with the details on file and confirm on known contact details."},
  authority:{n:"Pressure from the top",w:"\"I'll take responsibility\" replaces evidence with rank. Your own procedure says a second person approves large payments."},
- email:{n:"A look-alike email address",w:"atelier-dumas.fr is not atelierdumas.fr. Attackers register near-identical domains to back up their story."},
+ email:{n:"A look-alike email address",w:"atelier-valombrel.example is not ateliervalombrel.example. Attackers register near-identical domains to back up their story."},
  video:{n:"A face on a video call",w:"Video can be faked live too. A bad connection and a refusal to switch channel are part of the script."}
 };
 const PREP=[
@@ -223,7 +223,7 @@ const AFTER=[
  ["log","Wrote an incident log while it was fresh"],
  ["report","Reported it (police pre-complaint, Cybermalveillance.gouv.fr in France)"],
  ["team","Briefed the team that this number is not Julien"],
- ["dumas","Warned Atelier Dumas that someone is using its name"],
+ ["valombrel","Warned Atelier Valombrel that someone is using its name"],
  ["roles","Agreed with Inès who handles what"]
 ];
 
@@ -278,10 +278,10 @@ function advance(n){
 function once(k){if(st.fired[k])return false;st.fired[k]=1;return true}
 function events(){
   const t=st.t,A=st.phase==="attack";
-  if(t>=42&&once("iban"))msg({f:ATT,bad:1,x:"Atelier Dumas, €18,400. They've changed banks, use this one: FR76 3000 4000 0500 0012 3456 789. Before 17:30 please. Thanks!"});
+  if(t>=42&&once("iban"))msg({f:ATT,bad:1,x:"Atelier Valombrel, €18,400. They've changed banks, use this one: FR76 3000 4000 0500 0012 3456 789. Before 17:30 please. Thanks!"});
   if(t>=52&&A&&!st.paid&&once("n1")){msg({f:ATT,bad:1,x:"Did you get my message? Need it done by 17:30."});press(1)}
   if(t>=60&&A&&!st.paid&&once("n2")){msg({f:ATT,bad:1,v:1,x:"Camille, I'm counting on you. If this slips, we lose the Lyon order. I'll take full responsibility."});press(1)}
-  if(t>=65&&once("email")){st.f.emailIn=1;toast("New email on your computer: Atelier Dumas")}
+  if(t>=65&&once("email")){st.f.emailIn=1;toast("New email on your computer: Atelier Valombrel")}
   if(t>=70&&A&&once("samiev"))interrupt(samiEvent);
   if(t>=75&&A&&!st.paid&&once("video"))interrupt(videoCall);
   if(t>=90&&A&&once("cut")){if(!st.paid){sig("urgency");msg({f:ATT,bad:1,v:1,x:"Cut-off's passed. You've cost us this contract. Pay first thing Monday, and don't tell anyone."});press(1)}}
@@ -293,23 +293,23 @@ function events(){
 function confirm(src){
   if(st.phase!=="attack")return;
   st.phase="after";st.src=src;st.confirmedAt=st.t;if(!st.paid)sig("urgency");
-  log("Attack confirmed ("+({ines:"via Inès and the team group",julien:"by the real Julien",dumas:"by Atelier Dumas",late:"by chance, at 18:00"})[src]+")");
+  log("Attack confirmed ("+({ines:"via Inès and the team group",julien:"by the real Julien",valombrel:"by Atelier Valombrel",late:"by chance, at 18:00"})[src]+")");
   interrupt(()=>show("It was never Julien",`<p>${st.paid?"The €18,400 has already gone. Every minute now counts for the bank.":"Nothing has been paid. The attacker may try again, though, and they may be targeting others."}</p><p class="note">The first hour starts now (until ${fmt(st.confirmedAt+60)}). What would a prepared team do?</p>`,[{l:"Continue",main:1,f:idle}],true));
   hud();
 }
 
 /* ---------- forced events ---------- */
 function samiEvent(){
-  if(st.f.warned){msg({f:"Sami",x:"That number just messaged me too, asking if you'd paid Dumas. Ignored it and took a screenshot."});log("Sami, already warned, ignored a message from the attacker");res("<p>Sami got a message from the same number, asking him to hurry you up. Because you'd warned him, he ignored it and kept a screenshot.</p>","Sami");return}
-  show("Sami walks over",`<p>"Julien just texted me from a new number asking if you'd paid Dumas yet. Said to hurry you up. Everything OK?"</p>`,[
-   {l:"Tell him your doubts and ask him not to reply",f:()=>{st.f.warned=1;st.f.asked=1;sig("secrecy");log("Shared doubts with Sami when he was targeted");res("<p>\"Good call. Dumas never change banks, and Julien doesn't do payments on WhatsApp. I won't reply.\"</p>")}},
+  if(st.f.warned){msg({f:"Sami",x:"That number just messaged me too, asking if you'd paid Valombrel. Ignored it and took a screenshot."});log("Sami, already warned, ignored a message from the attacker");res("<p>Sami got a message from the same number, asking him to hurry you up. Because you'd warned him, he ignored it and kept a screenshot.</p>","Sami");return}
+  show("Sami walks over",`<p>"Julien just texted me from a new number asking if you'd paid Valombrel yet. Said to hurry you up. Everything OK?"</p>`,[
+   {l:"Tell him your doubts and ask him not to reply",f:()=>{st.f.warned=1;st.f.asked=1;sig("secrecy");log("Shared doubts with Sami when he was targeted");res("<p>\"Good call. Valombrel never change banks, and Julien doesn't do payments on WhatsApp. I won't reply.\"</p>")}},
    {l:"\"It's fine, I'm handling it.\"",f:()=>{press(1);log("Told Sami everything was fine");res("<p>Sami shrugs and goes back to his desk. The attacker now has two people pushing in the same direction.</p>")}}],true);
 }
 function videoCall(){
   show("Incoming video call",`<p><b>${ATT}</b> is video-calling you. Julien's face appears, blurry and freezing in places, with hall noise behind him. "Camille! The connection here is terrible. Did you send it?"</p>`,[
    {l:"\"Yes, I'm sending it now.\"",f:()=>{press(1);st.f.promised=1;log("Promised to pay on the video call");res("<p>He smiles and drops the call. Seeing his face felt like proof.</p><p class=\"note\">It isn't. Faces and voices can both be faked live, and a 'bad connection' covers the glitches.</p>")}},
    {l:"\"I'll call you straight back on your usual number.\"",f:()=>{sig("video","channel");log("Cut the video call to call back on the usual number");res("<p>\"My phone's dead, I told you!\" The call drops mid-sentence.</p><p class=\"note\">Moving to a channel you control is the one test an impostor can't pass.</p>")}},
-   {l:"Ask him for the company code word",f:()=>{log("Asked for a code word that doesn't exist");res("<p>You realise there isn't one. Atelier Brume never agreed a code word. He laughs: \"What code word? Camille, please.\"</p><p class=\"note\">A code word only works if it was agreed in advance, in person.</p>")}}],true);
+   {l:"Ask him for the company code word",f:()=>{log("Asked for a code word that doesn't exist");res("<p>You realise there isn't one. Atelier Corvenelle never agreed a code word. He laughs: \"What code word? Camille, please.\"</p><p class=\"note\">A code word only works if it was agreed in advance, in person.</p>")}}],true);
 }
 
 /* ---------- interactions ---------- */
@@ -317,20 +317,20 @@ function callJulien(){
   sig("voice","channel");
   if(st.phase==="after")return res("<p>Julien: \"Thanks for catching this. Do what needs doing and keep me posted. I'll call the bank too if you need me.\"</p>","Julien");
   if(st.t<80){log("Called Julien's saved number: voicemail");return show("Julien's saved number","<p>Voicemail. (He's speaking on a panel at the fair until 17:15.)</p>",[
-    {l:"Leave a voicemail: \"Did you ask me to pay Dumas? Call me back.\"",c:1,f:()=>{if(st.f.vm==null)st.f.vm=st.t;log("Left Julien a voicemail");res("<p>Message left. Now you wait, or find another way to check.</p>")}},
+    {l:"Leave a voicemail: \"Did you ask me to pay Valombrel? Call me back.\"",c:1,f:()=>{if(st.f.vm==null)st.f.vm=st.t;log("Left Julien a voicemail");res("<p>Message left. Now you wait, or find another way to check.</p>")}},
     {l:"Hang up",f:idle}])}
   log("Reached the real Julien on his saved number");msg({k:"call",f:"Julien (saved number)",x:"\"Camille? No, I never sent you anything. My phone's been in my pocket all day. Don't pay!\""});confirm("julien");idle();
 }
-function callDumas(){
-  if(!st.f.file)return res("<p>You don't have Atelier Dumas's usual number to hand. It would be in the supplier files.</p>","Landline");
+function callValombrel(){
+  if(!st.f.file)return res("<p>You don't have Atelier Valombrel's usual number to hand. It would be in the supplier files.</p>","Landline");
   sig("payee","channel");
-  if(st.phase==="after"){st.done.dumas=1;log("Warned Atelier Dumas");return res("<p>Claire in accounts: \"Thank you. You're the second client this week. We'll warn everyone and post a notice.\"</p>","Atelier Dumas")}
-  log("Called Atelier Dumas on the number from the files");if(st.f.emailRead)sig("email");
-  msg({k:"call",f:"Atelier Dumas (04 78 55 01 23)",x:"\"We haven't changed banks, and atelier-dumas.fr isn't our domain. Please don't pay that account.\""});confirm("dumas");idle();
+  if(st.phase==="after"){st.done.valombrel=1;log("Warned Atelier Valombrel");return res("<p>Claire in accounts: \"Thank you. You're the second client this week. We'll warn everyone and post a notice.\"</p>","Atelier Valombrel")}
+  log("Called Atelier Valombrel on the number from the files");if(st.f.emailRead)sig("email");
+  msg({k:"call",f:"Atelier Valombrel (04 65 71 01 23)",x:"\"We haven't changed banks, and atelier-valombrel.example isn't our domain. Please don't pay that account.\""});confirm("valombrel");idle();
 }
 function callFake(){
   st.f.trap=1;press(1);log("Called the number in the suspicious email");
-  res("<p>A friendly woman answers as 'Claire, accounts at Atelier Dumas'. \"Yes, we changed banks last month. Please use the new details today, we're closing the books.\"</p><p class=\"note\">A phone number inside a suspicious message belongs to whoever wrote it. Use the number already in your files.</p>","Number in the email");
+  res("<p>A friendly woman answers as 'Claire, accounts at Atelier Valombrel'. \"Yes, we changed banks last month. Please use the new details today, we're closing the books.\"</p><p class=\"note\">A phone number inside a suspicious message belongs to whoever wrote it. Use the number already in your files.</p>","Number in the email");
 }
 function pay(){
   st.paid=true;st.paidAt=st.t;log("Sent €18,400 to the new account");
@@ -348,17 +348,17 @@ function interact(id){
   const I={
   desk:()=>show("Your desk","<p>Computer on the left, landline on the right.</p>",[{l:"Use the computer",f:I.pc},{l:"Use the landline",f:I.land},{l:"Step away",f:idle}]),
   pc:()=>{const o=[{l:"Check email",c:1,f:I.mail}];
-    if(A&&!st.paid)o.push({l:"Open the bank portal",f:()=>show("Bank portal","<p>New payee: Atelier Dumas, FR76 3000 4000 0500 0012 3456 789. Amount €18,400.</p><p class=\"note\">Your bank lets one person approve this alone.</p>",[{l:"Send the payment",c:3,f:pay},{l:"Not yet",f:I.pc}])});
+    if(A&&!st.paid)o.push({l:"Open the bank portal",f:()=>show("Bank portal","<p>New payee: Atelier Valombrel, FR76 3000 4000 0500 0012 3456 789. Amount €18,400.</p><p class=\"note\">Your bank lets one person approve this alone.</p>",[{l:"Send the payment",c:3,f:pay},{l:"Not yet",f:I.pc}])});
     if(st.paid)o.push({l:"Check the payment",c:1,f:()=>res(`<p>€18,400 sent at ${fmt(st.paidAt)}. Status: ${st.bankAt?"recall requested":"completed"}.</p>`,"Bank portal")});
     if(X){if(!st.done.log)o.push({l:"Write an incident log: times, messages, who did what",c:5,f:()=>{st.done.log=1;log("Wrote the incident log");res("<p>Two pages: every message with its time, the numbers used, the fake domain, who did what. Exactly what the bank, police and insurer will ask for.</p>","Incident log")}});
       if(!st.done.report)o.push({l:"Report online (police pre-complaint, Cybermalveillance.gouv.fr)",c:8,f:()=>{st.done.report=1;log("Reported the attack online");res(`<p>Report filed with your evidence attached. You note the reference number${st.paid?" for the bank":""}.</p>`,"Report")}})}
     o.push({l:"Back",f:I.desk});show("Computer","<p>Email and the bank portal are open.</p>",o)},
   mail:()=>{if(!st.f.emailIn)return res("<p>Nothing new. A newsletter and a delivery note.</p>","Inbox");
-    st.f.emailRead=1;show("Inbox",`<div class="mail"><b>From:</b> Atelier Dumas &lt;comptabilite@atelier-dumas.fr&gt;<br><b>Subject:</b> Updated bank details<br><br>Following our change of bank, please use the details below for all payments, starting with today's deposit.<br>FR76 3000 4000 0500 0012 3456 789<br><br>Claire Martin, Accounts · 04 78 55 09 99</div>`,[
-     {l:"Inspect the sender's address closely",c:1,f:()=>{if(st.f.file){sig("email");log("Spotted the look-alike email domain");res("<p>The supplier file says <b>@atelierdumas.fr</b>. This one is <b>@atelier-dumas.fr</b>: one extra hyphen, a different domain entirely.</p>")}else{log("Inspected the email address");res("<p>comptabilite@atelier-dumas.fr looks plausible. You'd need their usual address to compare: it's in the supplier files.</p>")}}},
+    st.f.emailRead=1;show("Inbox",`<div class="mail"><b>From:</b> Atelier Valombrel &lt;comptabilite@atelier-valombrel.example&gt;<br><b>Subject:</b> Updated bank details<br><br>Following our change of bank, please use the details below for all payments, starting with today's deposit.<br>FR76 3000 4000 0500 0012 3456 789<br><br>Claire Martin, Accounts · 04 65 71 09 99</div>`,[
+     {l:"Inspect the sender's address closely",c:1,f:()=>{if(st.f.file){sig("email");log("Spotted the look-alike email domain");res("<p>The supplier file says <b>@ateliervalombrel.example</b>. This one is <b>@atelier-valombrel.example</b>: one extra hyphen, a different domain entirely.</p>")}else{log("Inspected the email address");res("<p>comptabilite@atelier-valombrel.example looks plausible. You'd need their usual address to compare: it's in the supplier files.</p>")}}},
      {l:"Call the number in the email signature",c:3,f:callFake},
      {l:"Back",f:I.pc}])},
-  land:()=>{const o=[{l:"Call Julien's saved number",c:2,f:callJulien},{l:"Call Atelier Dumas (number from the files)",c:3,f:callDumas}];
+  land:()=>{const o=[{l:"Call Julien's saved number",c:2,f:callJulien},{l:"Call Atelier Valombrel (number from the files)",c:3,f:callValombrel}];
     if(st.f.emailRead)o.push({l:"Call the number in the new email",c:3,f:callFake});
     if(st.paid&&!st.bankAt)o.push({l:"Call the bank's 24/7 fraud line",c:5,f:bankCall});
     o.push({l:"Back",f:I.desk});show("Landline","<p>Your contacts and the supplier list are next to the phone.</p>",o)},
@@ -374,23 +374,23 @@ function interact(id){
     o.push({l:"Put the phone away",f:idle});st.unread=0;hud();
     show("Your phone",`<p>The latest messages are in the phone panel.${A?" The new number says it's Julien.":""}</p>`,o)},
   sami:()=>{const o=[];
-    if(A){if(!st.f.asked)o.push({l:"Ask Sami about the Dumas payment",c:2,f:()=>{st.f.asked=1;sig("secrecy");log("Asked Sami about Dumas");res("<p>\"Dumas? They invoice monthly, and their bank hasn't changed in years. And Julien never asks for payments on WhatsApp.\"</p>","Sami")}});
+    if(A){if(!st.f.asked)o.push({l:"Ask Sami about the Valombrel payment",c:2,f:()=>{st.f.asked=1;sig("secrecy");log("Asked Sami about Valombrel");res("<p>\"Valombrel? They invoice monthly, and their bank hasn't changed in years. And Julien never asks for payments on WhatsApp.\"</p>","Sami")}});
       if(!st.f.warned)o.push({l:"Warn Sami that someone may be impersonating Julien",c:1,f:()=>{st.f.warned=1;sig("secrecy");log("Warned Sami");res("<p>\"Got it. If anyone messages me, I'll screenshot and ignore.\"</p>","Sami")}})}
     if(X&&!st.done.team)o.push({l:"Brief Sami: what happened and what to watch for",c:3,f:()=>{st.done.team=1;log("Briefed Sami");res("<p>Sami takes notes and offers to tell the workshop floor at clocking-off.</p>","Sami")}});
     o.push({l:"Chat about the weekend",c:2,f:()=>res("<p>He's taking his kids to the coast. It's a nice two minutes.</p>","Sami")},{l:"Leave",f:idle});
     show("Sami","<p>Sami handles suppliers and deliveries.</p>",o)},
-  filing:()=>{const r=()=>res("<div class=\"mail\"><b>Atelier Dumas, Lyon</b>, supplier since 2016<br>Bank: FR76 1820 6000 4512 3400 0098 761 (unchanged since 2016)<br>Terms: invoiced monthly, paid at 30 days<br>Accounts: Claire Martin · 04 78 55 01 23<br>comptabilite@atelierdumas.fr</div><p class=\"note\">Different bank, different number, and Dumas never asks for deposits.</p>","Supplier file");
-    if(st.f.file)return r();show("Supplier files","<p>A grey cabinet, one folder per supplier.</p>",[{l:"Pull the Atelier Dumas file",c:1,f:()=>{st.f.file=1;sig("payee");log("Checked the Dumas supplier file");r()}},{l:"Leave",f:idle}])},
+  filing:()=>{const r=()=>res("<div class=\"mail\"><b>Atelier Valombrel, Lyon</b>, supplier since 2016<br>Bank: FR76 1820 6000 4512 3400 0098 761 (unchanged since 2016)<br>Terms: invoiced monthly, paid at 30 days<br>Accounts: Claire Martin · 04 65 71 01 23<br>comptabilite@ateliervalombrel.example</div><p class=\"note\">Different bank, different number, and Valombrel never asks for deposits.</p>","Supplier file");
+    if(st.f.file)return r();show("Supplier files","<p>A grey cabinet, one folder per supplier.</p>",[{l:"Pull the Atelier Valombrel file",c:1,f:()=>{st.f.file=1;sig("payee");log("Checked the Valombrel supplier file");r()}},{l:"Leave",f:idle}])},
   notice:()=>show("Noticeboard","<p>A lunch rota, a fire drill notice and two things worth reading.</p>",[
     {l:"Read the payments procedure",c:1,f:()=>{st.f.proc=1;sig("authority");log("Read the payments procedure");res("<div class=\"mail\"><b>Payments (2019)</b><br>Supplier invoices are paid on Fridays.<br>Julien or Inès approve anything over €5,000.</div><p class=\"note\">So Inès should approve this one anyway. Nothing about checking changed bank details, and no code word.</p>")}},
-    {l:"Look at the poster",c:1,f:()=>res("<p>\"Follow us @atelier_brume! Happy 5th birthday, Pistache!\" with a photo of the dog, the team and Julien.</p><p class=\"note\">Public posts give attackers names, faces, voices and the answers to 'personal' questions.</p>")},
+    {l:"Look at the poster",c:1,f:()=>res("<p>\"Follow us @atelier_corvenelle! Happy 5th birthday, Pistache!\" with a photo of the dog, the team and Julien.</p><p class=\"note\">Public posts give attackers names, faces, voices and the answers to 'personal' questions.</p>")},
     {l:"Leave",f:idle}]),
   coffee:()=>show("Kitchen","<p>The coffee machine hums.</p>",[{l:"Make a coffee and take a breath",c:2,f:()=>{press(-1);log("Took two minutes to breathe");res("<p>Nothing about this gets worse in two minutes, except the pressure someone else is putting on you.</p>","Kitchen")}},{l:"Leave",f:idle}]),
   dog:()=>res("<p>Pistache thumps her tail. Her name, birthday and favourite toy are all on the workshop's Instagram.</p>","Pistache"),
   ines:()=>{const o=[];
     if(A&&st.f.inesAt==null)o.push({l:"Tell Inès about the request",c:3,f:()=>{st.f.inesAt=st.t;sig("authority","secrecy","voice");log("Told Inès, the co-founder");res("<p>\"Julien would never ask for that on WhatsApp, and I approve anything over €5,000 anyway. He's on a panel, I'm messaging him on the team group now. Don't pay anything.\"</p>","Inès")}});
     if(A&&st.f.inesAt!=null)o.push({l:"Ask if Julien has replied",c:1,f:()=>res("<p>\"Not yet. He'll see it the moment he's off stage.\"</p>","Inès")});
-    if(X&&!st.done.roles)o.push({l:"Agree who handles what: bank, police, Dumas, team",c:3,f:()=>{st.done.roles=1;log("Split roles with Inès");res(`<p>Inès takes the insurer and Julien; you take ${st.paid?"the bank, ":""}the report and the team. Written on a sticky note, on both screens.</p>`,"Inès")}});
+    if(X&&!st.done.roles)o.push({l:"Agree who handles what: bank, police, Valombrel, team",c:3,f:()=>{st.done.roles=1;log("Split roles with Inès");res(`<p>Inès takes the insurer and Julien; you take ${st.paid?"the bank, ":""}the report and the team. Written on a sticky note, on both screens.</p>`,"Inès")}});
     o.push({l:"Leave",f:idle});show("Inès","<p>Inès, co-founder, runs finance and approves large payments.</p>",o)}
   };
   (I[id]||idle)();
@@ -519,9 +519,9 @@ $("goto").querySelectorAll("button").forEach(b=>b.onclick=()=>goHot(HOT.find(o=>
 /* ---------- start ---------- */
 function start(){
   st=fresh();$("feed").innerHTML="";hud();resize();
-  show("Briefing",`<p>It's Friday, 16:42. You're Camille, office manager at Atelier Brume. Julien, the owner, is at a trade fair in Milan all day. Inès, the co-founder, is in her office; Sami handles suppliers.</p><p class="note">There's no single right path. Walk around, talk to people, use your phone and computer. The scenario runs for about an hour of game time, and the clock only moves when you walk or act.</p>`,[{l:"Start",main:1,f:()=>{
+  show("Briefing",`<p>It's Friday, 16:42. You're Camille, office manager at Atelier Corvenelle. Julien, the owner, is at a trade fair in Milan all day. Inès, the co-founder, is in her office; Sami handles suppliers.</p><p class="note">There's no single right path. Walk around, talk to people, use your phone and computer. The scenario runs for about an hour of game time, and the clock only moves when you walk or act.</p>`,[{l:"Start",main:1,f:()=>{
     st.phase="attack";hud();
-    msg({f:ATT,bad:1,v:1,x:"Camille, it's Julien. My phone died, I'm on a colleague's. The Lyon order closes tonight and Dumas want the deposit before the bank cut-off. Sending details now. Keep this between us until it's signed, OK? You're a star."});
+    msg({f:ATT,bad:1,v:1,x:"Camille, it's Julien. My phone died, I'm on a colleague's. The Lyon order closes tonight and Valombrel want the deposit before the bank cut-off. Sending details now. Keep this between us until it's signed, OK? You're a star."});
     events();idle();cv.focus({preventScroll:true});}}]);
 }
 start();requestAnimationFrame(tick);
