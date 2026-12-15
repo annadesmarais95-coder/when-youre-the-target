@@ -1,7 +1,7 @@
 # when-youre-the-target
 This browser simulator lets a small team practise being targeted by an AI deepfake before it happens for real
 
-** Play the demo here: (https://annadesmarais95-coder.github.io/when-youre-the-target/)** (about 15 minutes, in English)
+Play the demo here: https://annadesmarais95-coder.github.io/when-youre-the-target/
 
 ## The scenario
 
