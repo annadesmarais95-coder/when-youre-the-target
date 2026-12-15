@@ -5,7 +5,7 @@ Play the demo here: https://annadesmarais95-coder.github.io/when-youre-the-targe
 
 ## The scenario
 
-It's Friday afternoon at a 14-person furniture workshop. You play Camille, the office manager at a small furniture shop in France. The owner is away at a trade fair, and someone who sounds like him calls you. He wants €18,400 sent to the bank before they close for the weekend. 
+You play Camille, the office manager at a small furniture shop in France. The owner is away at a trade fair, and he calls you. He wants €18,400 sent to the bank before they close for the weekend. 
 
 You decide what happens next by walking around the office, talking to colleagues, checking your computer and making calls. The scenario ends when you've taken all the actions that you can. A debrief shows you what warning signs you acted on, what you did in the first hour and what to set up at your company before you live something like this. 
 
