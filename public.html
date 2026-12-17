@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When You're the Target: when the fake is of your child</title>
 <meta name="description" content="A free browser exercise for parents: rehearse the evening your child tells you a fake recording of them is going round the school.">
@@ -9,100 +10,7 @@
 <meta property="og:description" content="A free browser exercise for parents: rehearse the evening your child tells you a fake recording of them is going round the school.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday-serious: calm, precise, non-alarmist (SecondLook brand)
-   IDEA the same engine, in a home on a Sunday evening
-   PICTURE the top-down living room and kitchen, people and objects you can visit
-   COLOUR SecondLook kit: Deep Forest, Clarity Green, Pause Gold; forest night
-   TYPE Lora display + Poppins text
-   LAYOUT laptop: home map left, dialogue + phone right; phone: HUD, map, panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1c16);--ink:light-dark(#14231d,#e8efe9);--soft:light-dark(#56665f,#a8b8b0);--forest:#1A3A2E;--green:#2E8B6A;--gold:#D4A843;--panel:light-dark(#f1f5f2,#15281f);--line:light-dark(#d3ddd7,#2a4236);--bubble:light-dark(#ffffff,#1d3329);--mine:light-dark(#dcefe6,#24503f);--bad:light-dark(#b3402a,#ef8a72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
-.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--forest);color:#f3f1ea}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,4.6vw,50px)}
-header p{margin:8px 0 0;max-width:62ch;color:#cfdcd4}
-.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:10px}
-.who{font-size:14px;color:#cfdcd4;max-width:34ch;margin:0}
-.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:20px;align-items:start}
-.hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--forest);color:#f3f1ea;border-radius:16px 16px 0 0;padding:10px 16px;font-size:14px}
-.hud b{font-family:Lora,Georgia,serif;font-size:22px;white-space:nowrap}
-.hud .k{color:#b9cbc1;font-size:13px;display:block;line-height:1.1}
-.hud .sent{color:#ffb39f}
-.dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold)}.dots i.on{background:var(--gold)}
-.phbtn{margin-left:auto;min-height:44px;border:0;border-radius:12px;background:var(--gold);color:#1a1a12;font-weight:600;padding:8px 16px;position:relative}
-.badge{position:absolute;top:-6px;right:-6px;background:#c8371e;color:#fff;border-radius:99px;font-size:12px;min-width:22px;height:22px;line-height:22px;text-align:center;padding:0 5px}
-.obj{background:var(--panel);border:1px solid var(--line);border-top:0;padding:8px 16px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
-.obj span{color:var(--soft)}
-#toast{color:var(--green);font-weight:600}
-.mapbox{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:10px;display:flex;justify-content:center}
-canvas{display:block;touch-action:manipulation;border-radius:8px;cursor:pointer}
-canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.help{font-size:13px;color:var(--soft);margin:8px 2px 0}
-.side{display:grid;gap:14px}
-.dlg{background:var(--bg);border:2px solid var(--forest);border-radius:16px;padding:16px;display:grid;gap:10px}
-:root[data-theme=dark] .dlg{border-color:var(--green)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dlg{border-color:var(--green)}}
-.dlg h3{font-size:24px}
-.dlg p{margin:0}.dlg p+p{margin-top:10px}
-.dlg .note{font-size:14px;background:var(--panel);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 8px 8px 0}
-.mail{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.opts{display:grid;gap:8px}
-button{font:inherit;cursor:pointer}
-.c{min-height:44px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.c:hover{border-color:var(--green)}
-.c .cost{font-size:13px;color:var(--soft);white-space:nowrap}
-.c.main{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.ph{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ph h3{font-size:18px;padding:10px 14px;background:var(--forest);color:#f3f1ea;display:flex;justify-content:space-between}
-.ph h3 span{font-family:Poppins,sans-serif;font-size:13px;font-weight:400;color:#cfdcd4}
-.feed{max-height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:92%;background:var(--bubble);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px}
-.m .f{display:block;font-size:13px;font-weight:600;color:var(--green)}
-.m .f.x{color:var(--bad)}
-.m.you{align-self:flex-end;background:var(--mine);border-radius:14px 14px 4px 14px}
-.m.sys{align-self:center;background:none;border:0;color:var(--soft);font-size:13px;text-align:center}
-.m .t{display:block;text-align:right;font-size:13px;color:var(--soft)}
-.wave{display:flex;align-items:center;gap:2px;height:20px;margin:3px 0}
-.wave i{display:block;width:3px;border-radius:2px;background:var(--green)}
-.go{display:flex;flex-wrap:wrap;gap:6px}
-.go p{width:100%;margin:0;font-size:13px;color:var(--soft)}
-.go button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:14px}
-#deb{display:none}
-#deb.on{display:block}
-.deb{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:clamp(20px,3vw,40px);margin-top:18px}
-.verdict{border-left:4px solid var(--gold);padding:4px 0 4px 16px;max-width:70ch}
-.verdict h2{font-size:clamp(28px,3.6vw,42px)}
-.verdict p{margin:8px 0 0}
-.deb h3{font-size:22px;margin-bottom:10px}
-.sig{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.sig li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
-.sig b{display:block}
-.pill{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap;background:var(--green);color:#fff}
-.pill.no{background:none;border:1px solid var(--bad);color:var(--bad)}
-.log{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.log li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.log li span{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-.src{font-size:13px;color:var(--soft);margin:12px 2px 0}.src a{color:inherit}.help2{font-size:15px}.help2 p{margin:0 0 8px}.help2 ul{margin:0;padding-left:20px}.help2 a{color:inherit;font-weight:600}
-.prep{margin:0;padding-left:20px}.prep li{margin:5px 0}
-.about{background:var(--panel);border-top:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:clamp(20px,3vw,40px)}
-.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
-.about p{margin:0 0 10px}.about li{margin:0 0 6px}.about p.fine{margin:28px 0 0}.about a{color:var(--green);font-weight:600}
-:root[data-theme=dark] .about a{color:#6cc9a5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .about a{color:#6cc9a5}}
-.about h3{font-size:22px;margin-bottom:6px}
-.about ul{padding-left:20px;margin:0}
-.fine{font-size:13px;color:var(--soft);margin-top:24px}
-@media(max-width:980px){.game{grid-template-columns:minmax(0,1fr)}.feed{max-height:220px}}
-@media(max-width:520px){.hud b{font-size:18px}.mapbox{padding:4px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="band">
@@ -159,19 +67,23 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       </div>
       <div>
         <h3>About the project</h3>
-        <p>When You're the Target is an early prototype created by Anna Desmarais, a technology journalist and the founder of SecondLook. It's free to play, with no account needed, and the page itself doesn't collect your data. The guidance draws on advice for parents from <a href="https://www.info.gouv.fr/actualite/cyberharcelement-comment-le-reconnaitre-et-agir">the French government</a> and <a href="https://www.unicef.org/parenting/child-care/supporting-child-negative-online-experience">UNICEF</a>. The story and scoring are our own, and child-protection specialists have not reviewed them yet.</p>
+        <p>When You're the Target is an early prototype created by Anna Desmarais, a technology journalist and the founder of SecondLook. It's free to play, with no account needed. The guidance draws on advice for parents from <a href="https://www.info.gouv.fr/actualite/cyberharcelement-comment-le-reconnaitre-et-agir">the French government</a>, <a href="https://www.unicef.org/parenting/child-care/supporting-child-negative-online-experience">UNICEF</a> and <a href="https://www.internetmatters.org/issues/cyberbullying/deal-with-it/">Internet Matters</a>. The story and scoring are our own, and child-protection specialists have not reviewed them yet.</p>
+        <p>The page doesn't collect or store anything about you. It loads its fonts from Google Fonts and is hosted on GitHub Pages, so both services receive standard web requests.</p>
         <p><a href="index.html">Play the version for small organizations</a></p>
-        <p id="repo" hidden><a>See the code or send feedback on GitHub</a></p>
+        <p id="repo" hidden><a>See the code on GitHub</a> · <a>Send feedback</a></p>
       </div>
     </div>
-    <p class="fine">This is a training exercise, not a deepfake detector. Its guidance is general, not legal or medical advice. People and schools react differently in real life, and outcomes here are simplified.</p>
+    <p class="fine">This is a training exercise, not a deepfake detector. Its guidance is general, not legal, financial, security or medical advice. People and schools react differently in real life, and outcomes here are simplified.</p>
   </div>
 </section>
 
+<script src="engine.js"></script>
 <script>
+"use strict"; /* keeps the functions below inside the block instead of leaking onto window */
 {
+const {W,H,st,$,fmt,show,res,idle,msg,log,press,once,interrupt,hud,end,pathColumn,cx,rr,person,dark}=TargetGame;
+
 /* ---------- map ---------- */
-const W=20,H=13,START={x:6,y:6};
 const OBJ=[
  {id:"laptop",x:3,y:1,w:3,h:2,l:"Laptop",k:"laptop",go:"Use the laptop"},
  {id:"notebook",x:8,y:1,w:3,h:1,l:"Notebook",k:"shelf",go:"Pick up the notebook"},
@@ -185,20 +97,7 @@ const OBJ=[
  {id:null,x:18,y:11,w:1,h:1,k:"plant"},
  {id:null,x:13,y:7,w:1,h:1,k:"plant"}
 ];
-const HOT=OBJ.filter(o=>o.id);
 const wall=(x,y)=>x===0||y===0||x===W-1||y===H-1||(x===12&&y<=4);
-const blocked=[];
-for(let y=0;y<H;y++){blocked.push([]);for(let x=0;x<W;x++)blocked[y].push(wall(x,y))}
-OBJ.forEach(o=>{for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)blocked[y][x]=true});
-const inRect=(o,x,y)=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h;
-const adjTiles=o=>{const r=[];for(let y=o.y-1;y<=o.y+o.h;y++)for(let x=o.x-1;x<=o.x+o.w;x++){if(x<0||y<0||x>=W||y>=H||blocked[y][x])continue;const ortho=(x>=o.x&&x<o.x+o.w)||(y>=o.y&&y<o.y+o.h);if(ortho)r.push([x,y])}return r};
-function bfs(sx,sy,goals){
-  const key=(x,y)=>y*W+x,goal=new Set(goals.map(g=>key(g[0],g[1])));
-  const prev=new Map([[key(sx,sy),null]]),q=[[sx,sy]];
-  while(q.length){const [x,y]=q.shift();if(goal.has(key(x,y))){const p=[];let k=key(x,y);while(k!==key(sx,sy)){p.unshift([k%W,Math.floor(k/W)]);k=prev.get(k)}return p}
-    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||blocked[ny][nx]||prev.has(key(nx,ny)))continue;prev.set(key(nx,ny),key(x,y));q.push([nx,ny])}}
-  return null;
-}
 
 /* ---------- content ----------
    Guidance follows published advice for parents:
@@ -225,59 +124,15 @@ const PREP=[
 ];
 
 /* ---------- state ---------- */
-let st;
-const $=id=>document.getElementById(id);
-const fmt=t=>{const h=18+Math.floor(t/60),m=t%60;return h+":"+String(m).padStart(2,"0")};
 const END=165;
-function fresh(){return{t:40,phase:"intro",f:{},done:{},bad:{},log:[],pressure:2,unread:0,fired:{},queue:[],modal:false,px:START.x,py:START.y,dx:START.x,dy:START.y,path:[],steps:0,shares:19,rate:1.5,trust:2}}
-
-/* ---------- UI helpers ---------- */
 const mood=()=>["Shut down","Withdrawn","Quiet","Talking","Steadier","Steadier"][st.trust];
-function objective(){
-  if(st.phase==="intro")return"Read the briefing to start.";
-  if(st.phase==="end")return"Exercise over. Your debrief is below the game.";
-  return"A fake recording of Sam is going round the school. Help him through the evening.";
-}
-function hud(){
-  $("clock").textContent=fmt(st.t);$("shares").textContent=Math.round(st.shares);
-  $("sam").textContent=mood();$("sam").className=st.trust<2?"sent":"";
-  $("dots").innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<st.pressure?"on":""}"></i>`).join("");
-  const b=$("badge");b.hidden=!st.unread;b.textContent=st.unread;$("objective").textContent=objective();
-}
-let toastT;
-function toast(s){$("toast").textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").textContent="",5000)}
-function msg(m){
-  const d=document.createElement("div"),t=fmt(st.t);
-  if(m.k==="you"){d.className="m you";d.innerHTML=`${m.x}<span class="t">${t}</span>`}
-  else{d.className="m";d.innerHTML=`<span class="f">${m.f}</span>${m.x}<span class="t">${t}</span>`;st.unread++;toast("New message from "+m.f)}
-  $("feed").appendChild(d);$("feed").scrollTop=$("feed").scrollHeight;hud();
-}
-function log(s){st.log.push([fmt(st.t),s])}
-function press(n){st.pressure=Math.max(0,Math.min(5,st.pressure+n));hud()}
 function trust(n){st.trust=Math.max(0,Math.min(5,st.trust+n));hud()}
 function spread(n,r){st.shares+=n;st.rate=Math.max(.2,st.rate+r);hud()}
 function did(k){st.done[k]=1}
-
-function show(title,body,opts,modal){
-  st.modal=!!modal;$("dt").textContent=title;$("db").innerHTML=body;
-  $("do").innerHTML=opts.map((o,i)=>`<button class="c${o.main?" main":""}" data-i="${i}"><span>${o.l}</span>${o.c?`<span class="cost">${o.c} min</span>`:""}</button>`).join("");
-  $("do").querySelectorAll("button").forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];st.modal=false;o.f&&o.f();if(o.c)advance(o.c);hud();if(!o.f)idle()});
-}
-const res=(body,title)=>show(title||"",body,[{l:"Continue",main:1,f:idle}]);
 const canEnd=()=>st.t>=85||Object.keys(MOVES).every(k=>st.done[k]);
 const endO=()=>canEnd()?[{l:"End the evening",f:endGame}]:[];
-function idle(){
-  if(st.phase!=="play")return;
-  if(st.queue.length){st.queue.shift()();return}
-  const near=nearHot();
-  if(near){show(near.l,"<p>Press E, or use the button below.</p>",[{l:near.go,main:1,f:()=>interact(near.id)}].concat(endO()));return}
-  show("Sunday evening","<p>Walk up to Sam or something in the house, or open your phone. Every action takes a few minutes. School starts again in the morning.</p>",endO());
-}
-function interrupt(fn){st.queue.push(fn)}
 
 /* ---------- time & events ---------- */
-function advance(n){for(let i=0;i<n&&st.phase==="play";i++){st.t++;st.shares+=st.rate;events()}hud()}
-function once(k){if(st.fired[k])return false;st.fired[k]=1;return true}
 function events(){
   const t=st.t;
   if(t>=50&&once("g1"))msg({f:"Year 9 parents",x:"<b>Dana:</b> Has anyone heard this recording of Sam? What a horrible thing to say about a classmate."});
@@ -333,13 +188,13 @@ const I={
     o.push({l:"Leave him be for now",f:idle});
     show("Sam",st.trust<2?"<p>He has his hood up and doesn't look round.</p>":"<p>Your son is 14. He's on the sofa, refreshing the same chat over and over.</p>",o)},
   laptop:()=>{const o=[];
-    if(!st.done.evidence)o.push({l:"Save the evidence: links, names, times, and a recording of the clip",c:5,f:()=>{did("evidence");log("Saved the evidence");res(st.f.phone?"<p>You go through his phone alone. You get the clip and the names, but you have to guess what half the messages mean.</p>":"<p>Sam scrolls and you write: who posted it, when, and where it went next. One folder, with everything in order.</p>","Evidence")}});
+    if(!st.done.evidence&&!st.bad.lost)o.push({l:"Save the evidence: links, names, times, and a recording of the clip",c:5,f:()=>{did("evidence");log("Saved the evidence");res(st.f.phone?"<p>You go through his phone alone. You get the clip and the names, but you have to guess what half the messages mean.</p>":"<p>Sam scrolls and you write: who posted it, when, and where it went next. One folder, with everything in order.</p>","Evidence")}});
     if(!st.done.school)o.push({l:"Write to the head of year",c:5,f:()=>{did("school");st.f.schoolAt=st.t;press(-1);log("Wrote to the head of year");if(!st.done.choose){trust(-1)}res(`<p>"A recording that imitates Sam's voice is being shared in Year 9. He didn't say it. It also insults another pupil. ${st.done.evidence?"I've attached links, names and times.":"I'll send what I have."} Could we meet before lessons tomorrow?"</p>${st.done.choose?"<p>Sam reads it before you send it. \"Yeah. That's good.\"</p>":"<p class=\"note\">Sam hears about the email after it's gone. Telling the school was right, and he would have liked to know first.</p>"}`,"Email to Ms. Hale")}});
     if(!st.done.report)o.push({l:"Report the clip to the platform",c:3,f:()=>{did("report");spread(0,-.4);log("Reported the clip to the platform");res("<p>You pick \"bullying\", then \"pretending to be someone else\". A reference number arrives. An answer may take longer.</p>","Report")}});
     if(!st.f.help)o.push({l:"Call a helpline for advice",c:6,f:()=>{st.f.help=1;press(-2);log("Called a helpline");res("<p>A calm voice goes through it with you: keep the evidence, tell the school, don't try to settle it with the other child yourself. \"And how is Sam tonight?\" she asks. \"And you?\"</p>","Helpline")}});
     o.push({l:"Close the laptop",f:idle});show("Laptop","<p>You can see where the clip has been posted. Nineteen people had shared it when Sam told you.</p>",o)},
   notebook:()=>st.f.notes?res("<p>Your timeline is there when the school asks for it.</p>","Notebook"):show("Notebook","<p>A pen and a blank page.</p>",[
-    {l:"Write down what happened and when",c:3,f:()=>{st.f.notes=1;press(-1);log("Wrote a timeline");res("<p>This afternoon: the first post. 18:40: Sam tells you. You write down what you know and leave out what you've only heard, including Theo's name.</p>","Notebook")}},{l:"Leave it",f:idle}]),
+    {l:"Write down what happened and when",c:3,f:()=>{st.f.notes=1;press(-1);log("Wrote a timeline");res("<p>This afternoon: the first post. 18:40: Sam tells you. You write down what you know and leave out what you've only heard"+(st.fired.revenge||st.fired.theo?", including Theo's name":"")+".</p>","Notebook")}},{l:"Leave it",f:idle}]),
   kettle:()=>show("Kettle","<p>You're angry on his behalf. He'll notice.</p>",[
     {l:"Take three minutes before you do anything else",c:3,f:()=>{press(-2);log("Took three minutes to calm down");res("<p>You breathe until the kettle clicks. The next thing you say will come out better.</p>","Kettle")}},{l:"Not now",f:idle}]),
   fridge:()=>show("Fridge door","<p>The school calendar, a lunch menu and the sheet of phone rules you wrote together in September.</p>",[
@@ -357,7 +212,6 @@ const I={
     if(!st.f.mute)o.push({l:"Mute the group until tomorrow",c:1,f:()=>{st.f.mute=1;press(-2);log("Muted the parents' group");res("<p>Silence. Nothing in there needs you tonight.</p>","Parents' group")}});
     o.push({l:"Back",f:I.phone});show("The Year 9 parents' group","<p>Sixty parents, most of whom have never met Sam.</p>",o)}
 };
-function interact(id){if(st.phase!=="play")return;(I[id]||idle)()}
 
 /* ---------- end & debrief ---------- */
 function outcome(){
@@ -367,122 +221,51 @@ function outcome(){
   if(st.trust>=3)return{h:"Sam is talking to you. Nobody at school knows yet.",p:"You've protected the most important thing. Tomorrow he'll walk into a classroom where no adult knows what happened."};
   return{h:"Tomorrow will be hard.",p:"The school doesn't know, and Sam has stopped talking. It isn't too late: start by sitting down with him."};
 }
-function endGame(){
-  if(st.phase==="end")return;
-  st.phase="end";st.path=[];hud();const o=outcome(),li=(ok,y,n,b,w)=>`<li><span class="pill${ok?"":" no"}">${ok?y:n}</span><div><b>${b}</b>${w}</div></li>`;
+function debrief(){
+  const o=outcome(),li=(ok,y,n,b,w)=>`<li><span class="pill${ok?"":" no"}">${ok?y:n}</span><div><b>${b}</b>${w}</div></li>`;
   const mv=Object.entries(MOVES).map(([k,m])=>li(st.done[k],"Done","Not done",m.n,m.w)).join("");
   const B=[["blame","Started with \"What did you do?\"","He came to you for help, and he had to defend himself first."],["phone","Took his phone away","It can feel like a punishment for telling you, and it cuts him off from his friends."],["revenge","A second fake","It hurt another child and put Sam in the wrong."],["accuse","Named a child on a rumour","Leave it to the school to find out who did it."],["author","Called the other family yourself","French government advice is not to settle this directly with the person responsible."],["lost","Lost the first post","It was deleted before anyone had saved it."],["angry","Argued in the parents' group","It gave people something new to share."]].filter(b=>st.bad[b[0]]);
-  $("debw").innerHTML=`<div class="verdict"><h2>${o.h}</h2><p>${o.p}</p><p>By ${fmt(st.t)}, the clip had been shared about ${Math.round(st.shares)} times.</p></div><div class="deb">
+  return`<div class="verdict"><h2>${o.h}</h2><p>${o.p}</p><p>By ${fmt(st.t)}, the clip had been shared about ${Math.round(st.shares)} times.</p></div><div class="deb">
    <div><h3>Eight things that help</h3><ul class="sig">${mv}</ul><p class="src">The first five follow published advice from <a href="https://www.info.gouv.fr/actualite/cyberharcelement-comment-le-reconnaitre-et-agir">the French government</a>, <a href="https://www.unicef.org/parenting/child-care/supporting-child-negative-online-experience">UNICEF</a> and <a href="https://www.internetmatters.org/issues/cyberbullying/deal-with-it/">Internet Matters</a>. The last three are our own suggestions.</p></div>
    <div>${B.length?`<h3>What made it harder</h3><ul class="sig" style="margin-bottom:22px">${B.map(b=>li(0,"","Avoid",b[1],b[2])).join("")}</ul>`:""}<h3>Set up this week</h3><ol class="prep">${PREP.map(p=>`<li>${p}</li>`).join("")}</ol>
    <h3 style="margin-top:22px">If this is happening to your child</h3><div class="help2"><p>You don't have to handle it alone. If you're worried about your child's safety, call your local emergency number.</p><ul><li>In France, the national helpline, 3018, gives free, confidential advice to young people and their parents, and <a href="https://17cyber.gouv.fr">17Cyber</a> helps with online crime.</li><li>If the fake is sexual, don't send it on to anyone. Note the link and the account, and ask the police or a helpline how to keep the evidence safely. <a href="https://takeitdown.ncmec.org">Take It Down</a> can help limit the spread of sexual images of under-18s.</li></ul></div></div>
-   <div><h3>Your evening</h3><ul class="log">${st.log.map(l=>`<li><span>${l[0]}</span>${l[1]}</li>`).join("")}</ul><p><button class="c main" id="again" style="margin-top:16px">Play again and try another path</button></p></div></div>`;
-  $("deb").classList.add("on");$("again").onclick=()=>{$("deb").classList.remove("on");start()};
-  show("Exercise over","<p>Your debrief is just below the game.</p>",[{l:"Go to the debrief",main:1,f:()=>$("deb").scrollIntoView({behavior:"smooth"})},{l:"Play again",f:()=>{$("deb").classList.remove("on");start()}}]);
-  $("deb").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+   ${pathColumn("Your evening")}</div>`;
 }
-
-/* ---------- movement ---------- */
-function nearHot(){return HOT.find(o=>adjTiles(o).some(([x,y])=>x===st.px&&y===st.py))}
-function stepTo(x,y){
-  st.px=x;st.py=y;st.steps++;
-  if(st.steps%5===0&&st.phase==="play")advance(1);
-}
-function tryMove(dx,dy){
-  if(st.modal||st.phase==="intro"||st.phase==="end")return;
-  const nx=st.px+dx,ny=st.py+dy;st.path=[];
-  if(nx<0||ny<0||nx>=W||ny>=H||blocked[ny][nx])return;
-  stepTo(nx,ny);arrive();
-}
-function arrive(){const n=nearHot();if(st.queue.length&&!st.modal){idle();return}if(n&&!st.modal)interact(n.id);else if(!st.modal&&!n)idle()}
-function walkTo(goals,then){
-  if(st.modal||st.phase==="intro"||st.phase==="end")return;
-  if(goals.some(([x,y])=>x===st.px&&y===st.py)){then&&then();return}
-  const p=bfs(st.px,st.py,goals);if(!p)return;st.path=p;st.then=then;
-}
-function goHot(o){walkTo(adjTiles(o),()=>interact(o.id))}
-let lastStep=0;
-function tick(ts){
-  if(st.path.length&&ts-lastStep>95){lastStep=ts;const [x,y]=st.path.shift();stepTo(x,y);
-    if(st.queue.length&&!st.modal){st.path=[];idle()}
-    else if(!st.path.length){const th=st.then;st.then=null;th?th():arrive()}}
-  const k=matchMedia("(prefers-reduced-motion: reduce)").matches?1:.35;
-  st.dx+=(st.px-st.dx)*k;st.dy+=(st.py-st.dy)*k;
-  draw();requestAnimationFrame(tick);
-}
+function endGame(){end(debrief)}
 
 /* ---------- drawing ---------- */
-const cv=$("cv"),cx=cv.getContext("2d");let T=32;
-function dark(){const a=document.documentElement.dataset.theme;return a?a==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
-function pal(){return dark()?{floor:"#20352b",floor2:"#263f33",tile:"#1b2e25",wall:"#0a1611",wood:"#6b5a3c",woodE:"#4d4029",metal:"#3f5148",ink:"#e8efe9",label:"#0e1c16",cork:"#7a5a35"}:{floor:"#e4ebe5",floor2:"#eef2ec",tile:"#d9e3dc",wall:"#1A3A2E",wood:"#d8c39a",woodE:"#b49a6a",metal:"#9aa8a1",ink:"#14231d",label:"#ffffff",cork:"#c79a5f"}}
-function resize(){
-  const box=$("mapbox"),avail=box.clientWidth-20;T=Math.max(14,Math.min(46,Math.floor(avail/W)));
-  const d=devicePixelRatio||1;cv.style.width=T*W+"px";cv.style.height=T*H+"px";cv.width=T*W*d;cv.height=T*H*d;cx.setTransform(d,0,0,d,0,0);
+function drawObject(o,x,y,w,h,p,P,T){
+  if(o.k==="laptop"){rr(x+p,y+p,w-2*p,h-2*p,T*.12,P.wood,P.woodE);rr(x+T*.8,y+T*.35,T*1.4,T*.75,T*.08,"#23302a");rr(x+T*.9,y+T*.43,T*1.2,T*.58,T*.05,"#5fb38f");rr(x+T*.8,y+T*1.2,T*1.4,T*.4,T*.06,P.metal)}
+  else if(o.k==="shelf"){rr(x+p,y+p,w-2*p,h-2*p,T*.06,P.wood,P.woodE);["#2E8B6A","#a85a3c","#4f78a8","#D4A843","#7c5a3a","#2E8B6A","#4f78a8"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(x+T*(.25+i*.26),y+T*.2,T*.2,T*.6)});cx.fillStyle="#fff";cx.fillRect(x+T*2.2,y+T*.35,T*.5,T*.4)}
+  else if(o.k==="kettle"){rr(x+p,y+p,w-2*p,h-2*p,T*.08,P.metal);cx.fillStyle="#D4A843";cx.beginPath();cx.arc(x+w/2,y+h/2,T*.26,0,7);cx.fill();cx.fillStyle="#23302a";cx.beginPath();cx.arc(x+w/2,y+h/2,T*.09,0,7);cx.fill()}
+  else if(o.k==="fridge"){rr(x+p,y+p,w-2*p,h-2*p,T*.1,"#f4f6f4",P.woodE);["#f6e7a1","#cfe8dc","#f2c4b3"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(x+T*(.3+i*.5),y+T*.3,T*.36,T*.4)})}
+  else if(o.k==="sofa"){rr(x+p,y+p,w-2*p,h-2*p,T*.25,"#3f6f8f");rr(x+T*.4,y+T*.75,w-T*.8,h-T*1.05,T*.15,"#5b8dad");person(o.x+1.5,o.y+.2,"#a85a3c","#5a3a20")}
+  else if(o.k==="cat"){cx.fillStyle="#b49a6a";cx.beginPath();cx.ellipse(x+w/2,y+h/2,w*.42,h*.36,0,0,7);cx.fill();cx.fillStyle="#6f6a66";cx.beginPath();cx.ellipse(x+w/2,y+h*.54,w*.26,h*.17,0,0,7);cx.fill();cx.beginPath();cx.arc(x+w*.68,y+h*.42,T*.2,0,7);cx.fill();cx.beginPath();cx.moveTo(x+w*.68-T*.18,y+h*.42-T*.08);cx.lineTo(x+w*.68-T*.14,y+h*.42-T*.32);cx.lineTo(x+w*.68,y+h*.42-T*.16);cx.lineTo(x+w*.68+T*.14,y+h*.42-T*.32);cx.lineTo(x+w*.68+T*.18,y+h*.42-T*.08);cx.fill()}
+  else if(o.k==="tv"){rr(x+p,y+T*.35,w-2*p,h-T*.5,T*.06,"#23302a");rr(x+T*.25,y+T*.42,w-T*.5,T*.22,T*.04,"#5b8dad")}
+  else if(o.k==="ktable"){rr(x+p,y+p,w-2*p,h-2*p,T*.3,P.wood,P.woodE)}
+  else if(o.k==="plant"){cx.fillStyle="#2E8B6A";cx.beginPath();cx.arc(x+T/2,y+T/2,T*.36,0,7);cx.fill();cx.fillStyle="#3fae85";cx.beginPath();cx.arc(x+T*.42,y+T*.42,T*.18,0,7);cx.fill()}
 }
-const roMap=new ResizeObserver(resize);roMap.observe($("mapbox"));
-function rr(x,y,w,h,r,fill,stroke){cx.beginPath();cx.roundRect(x,y,w,h,r);if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=Math.max(1,T/16);cx.stroke()}}
-function person(tx,ty,col,hair){const x=(tx+.5)*T,y=(ty+.5)*T;
-  cx.fillStyle="rgba(0,0,0,.18)";cx.beginPath();cx.ellipse(x,y+T*.34,T*.32,T*.1,0,0,7);cx.fill();
-  rr(x-T*.3,y-T*.05,T*.6,T*.42,T*.18,col);
-  cx.fillStyle="#e9c9a8";cx.beginPath();cx.arc(x,y-T*.18,T*.2,0,7);cx.fill();
-  cx.fillStyle=hair;cx.beginPath();cx.arc(x,y-T*.24,T*.2,Math.PI,0);cx.fill();}
-function draw(){
-  const P=pal(),near=st.phase==="end"?null:nearHot();
-  cx.clearRect(0,0,T*W,T*H);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    const kitchen=x>=13&&y<=5;
-    cx.fillStyle=wall(x,y)?P.wall:kitchen?((x+y)%2?P.tile:P.floor2):P.floor;cx.fillRect(x*T,y*T,T+.5,T+.5);
-  }
-  cx.fillStyle="#31455f";for(const x of [3,4,15,16])cx.fillRect(x*T+T*.1,(H-1)*T+T*.35,T*.8,T*.3);
-  cx.fillStyle="#b4743f";cx.fillRect(T*.3,5*T,T*.5,T*2);cx.fillStyle="#D4A843";cx.fillRect(T*.62,6*T,T*.12,T*.2);
-  rr(6*T,7*T+T*.4,6*T,4*T-T*.2,T*.3,dark()?"#33463c":"#f3e6c6",P.woodE);
-  for(const o of OBJ){const x=o.x*T,y=o.y*T,w=o.w*T,h=o.h*T,p=T*.08;
-    if(o.k==="laptop"){rr(x+p,y+p,w-2*p,h-2*p,T*.12,P.wood,P.woodE);rr(x+T*.8,y+T*.35,T*1.4,T*.75,T*.08,"#23302a");rr(x+T*.9,y+T*.43,T*1.2,T*.58,T*.05,"#5fb38f");rr(x+T*.8,y+T*1.2,T*1.4,T*.4,T*.06,P.metal)}
-    else if(o.k==="shelf"){rr(x+p,y+p,w-2*p,h-2*p,T*.06,P.wood,P.woodE);["#2E8B6A","#a85a3c","#4f78a8","#D4A843","#7c5a3a","#2E8B6A","#4f78a8"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(x+T*(.25+i*.26),y+T*.2,T*.2,T*.6)});cx.fillStyle="#fff";cx.fillRect(x+T*2.2,y+T*.35,T*.5,T*.4)}
-    else if(o.k==="kettle"){rr(x+p,y+p,w-2*p,h-2*p,T*.08,P.metal);cx.fillStyle="#D4A843";cx.beginPath();cx.arc(x+w/2,y+h/2,T*.26,0,7);cx.fill();cx.fillStyle="#23302a";cx.beginPath();cx.arc(x+w/2,y+h/2,T*.09,0,7);cx.fill()}
-    else if(o.k==="fridge"){rr(x+p,y+p,w-2*p,h-2*p,T*.1,"#f4f6f4",P.woodE);["#f6e7a1","#cfe8dc","#f2c4b3"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(x+T*(.3+i*.5),y+T*.3,T*.36,T*.4)})}
-    else if(o.k==="sofa"){rr(x+p,y+p,w-2*p,h-2*p,T*.25,"#3f6f8f");rr(x+T*.4,y+T*.75,w-T*.8,h-T*1.05,T*.15,"#5b8dad");person(o.x+1.5,o.y+.2,"#a85a3c","#5a3a20")}
-    else if(o.k==="cat"){cx.fillStyle="#b49a6a";cx.beginPath();cx.ellipse(x+w/2,y+h/2,w*.42,h*.36,0,0,7);cx.fill();cx.fillStyle="#6f6a66";cx.beginPath();cx.ellipse(x+w/2,y+h*.54,w*.26,h*.17,0,0,7);cx.fill();cx.beginPath();cx.arc(x+w*.68,y+h*.42,T*.2,0,7);cx.fill();cx.beginPath();cx.moveTo(x+w*.68-T*.18,y+h*.42-T*.08);cx.lineTo(x+w*.68-T*.14,y+h*.42-T*.32);cx.lineTo(x+w*.68,y+h*.42-T*.16);cx.lineTo(x+w*.68+T*.14,y+h*.42-T*.32);cx.lineTo(x+w*.68+T*.18,y+h*.42-T*.08);cx.fill()}
-    else if(o.k==="tv"){rr(x+p,y+T*.35,w-2*p,h-T*.5,T*.06,"#23302a");rr(x+T*.25,y+T*.42,w-T*.5,T*.22,T*.04,"#5b8dad")}
-    else if(o.k==="ktable"){rr(x+p,y+p,w-2*p,h-2*p,T*.3,P.wood,P.woodE)}
-    else if(o.k==="plant"){cx.fillStyle="#2E8B6A";cx.beginPath();cx.arc(x+T/2,y+T/2,T*.36,0,7);cx.fill();cx.fillStyle="#3fae85";cx.beginPath();cx.arc(x+T*.42,y+T*.42,T*.18,0,7);cx.fill()}
-  }
-  if(near){cx.strokeStyle="#D4A843";cx.lineWidth=Math.max(2,T/10);cx.beginPath();cx.roundRect(near.x*T+1,near.y*T+1,near.w*T-2,near.h*T-2,T*.15);cx.stroke()}
-  person(st.dx,st.dy,"#2E8B6A","#6b3f22");
-  cx.fillStyle="#D4A843";cx.beginPath();cx.arc((st.dx+.5)*T,(st.dy+.5)*T+T*.2,T*.06+1,0,7);cx.fill();
-  const showAll=T>=32;cx.font=`600 13px Poppins, system-ui, sans-serif`;cx.textBaseline="middle";
-  for(const o of HOT){if(!showAll&&o!==near)continue;const tw=cx.measureText(o.l).width+12;let lx=o.x*T+o.w*T/2-tw/2,ly=o.y*T-2-9;
-    if(ly<2)ly=(o.y+o.h)*T+2;lx=Math.max(2,Math.min(T*W-tw-2,lx));
-    rr(lx,ly,tw,18,9,o===near?"#D4A843":P.label);cx.fillStyle=o===near?"#1a1a12":P.ink;cx.fillText(o.l,lx+6,ly+9.5)}
-}
-
-/* ---------- input ---------- */
-const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
-document.addEventListener("keydown",e=>{
-  const tag=(document.activeElement||{}).tagName;if(tag==="INPUT"||tag==="TEXTAREA")return;
-  const onGame=document.activeElement===cv||document.activeElement===document.body;
-  if(keys[e.key]&&onGame){e.preventDefault();tryMove(...keys[e.key])}
-  else if((e.key==="e"||e.key==="E"||(e.key===" "&&onGame))&&!st.modal){const n=nearHot();if(n){e.preventDefault();interact(n.id)}}
-});
-cv.addEventListener("click",e=>{
-  const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/T),y=Math.floor((e.clientY-r.top)/T);
-  const o=HOT.find(h=>inRect(h,x,y));
-  if(o)goHot(o);else if(x>=0&&y>=0&&x<W&&y<H&&!blocked[y][x])walkTo([[x,y]]);
-  cv.focus({preventScroll:true});
-});
-$("phbtn").onclick=()=>{if(st.phase==="play"&&!st.modal)interact("phone")};
-$("goto").innerHTML="<p>Go to:</p>"+HOT.map(o=>`<button data-id="${o.id}">${o.l}</button>`).join("");
-$("goto").querySelectorAll("button").forEach(b=>b.onclick=()=>goHot(HOT.find(o=>o.id===b.dataset.id)));
 
 /* ---------- start ---------- */
-function start(){
-  st=fresh();$("feed").innerHTML="";hud();resize();
-  show("Briefing",`<p>It's Sunday, 18:40, and dinner isn't on yet. You have a 14-year-old son, Sam. He has been quiet since he came in, and now he's standing in front of you with his phone.</p><p class="note">There's no single right path, and you can't make the recording disappear. Look after Sam, and get the right help. The clock only moves when you walk or act.</p>`,[{l:"Start",main:1,f:()=>{st.phase="play";hud();opening();cv.focus({preventScroll:true});}}]);
-}
-start();requestAnimationFrame(tick);
-/* On GitHub Pages, link to the repository and the other exercise */
-const host=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split("/")[1];
-if(host&&repo){$("repo").hidden=false;$("repo").firstElementChild.href=`https://github.com/${host[1]}/${repo}`}
+TargetGame.run({
+  hour:18,start:{x:6,y:6},objects:OBJ,wall,
+  state:()=>({t:40,pressure:2,bad:{},shares:19,rate:1.5,trust:2}),
+  hud(){$("shares").textContent=Math.round(st.shares);$("sam").textContent=mood();$("sam").className=st.trust<2?"sent":""},
+  objective:()=>"A fake recording of Sam is going round the school. Help him through the evening.",
+  minute(){st.shares+=st.rate;events()},
+  interact:id=>(I[id]||idle)(),
+  extra:endO,
+  idle:()=>["Sunday evening","<p>Walk up to Sam or something in the house, or open your phone. Every action takes a few minutes. School starts again in the morning.</p>"],
+  floor:(x,y,P)=>x>=13&&y<=5?((x+y)%2?P.tile:P.floor2):P.floor,
+  decor(P,T){
+    cx.fillStyle="#31455f";for(const x of [3,4,15,16])cx.fillRect(x*T+T*.1,(H-1)*T+T*.35,T*.8,T*.3);
+    cx.fillStyle="#b4743f";cx.fillRect(T*.3,5*T,T*.5,T*2);cx.fillStyle="#D4A843";cx.fillRect(T*.62,6*T,T*.12,T*.2);
+    rr(6*T,7*T+T*.4,6*T,4*T-T*.2,T*.3,dark()?"#33463c":"#f3e6c6",P.woodE);
+  },
+  drawObject,
+  briefing:["Briefing",`<p>It's Sunday, 18:40, and dinner isn't on yet. You have a 14-year-old son, Sam. He has been quiet since he came in, and now he's standing in front of you with his phone.</p><p class="note">There's no single right path, and you can't make the recording disappear. Look after Sam, and get the right help. The clock only moves when you walk or act.</p>`],
+  begin(){st.phase="play";hud();opening()}
+});
 }
 </script>
 </body>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When You're the Target: rehearse an AI-fake attack</title>
 <meta name="description" content="A free browser exercise that lets small teams rehearse a deepfake attack before it happens for real.">
@@ -9,99 +10,7 @@
 <meta property="og:description" content="A free browser exercise that lets small teams rehearse a deepfake attack before it happens for real.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday-serious: calm, precise, non-alarmist (SecondLook brand)
-   IDEA a tabletop exercise turned into a walkable office on a Friday afternoon
-   PICTURE the top-down workshop office, people and objects you can visit
-   COLOUR SecondLook kit: Deep Forest, Clarity Green, Pause Gold; forest night
-   TYPE Lora display + Poppins text
-   LAYOUT laptop: office map left, dialogue + phone right; phone: HUD, map, panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1c16);--ink:light-dark(#14231d,#e8efe9);--soft:light-dark(#56665f,#a8b8b0);--forest:#1A3A2E;--green:#2E8B6A;--gold:#D4A843;--panel:light-dark(#f1f5f2,#15281f);--line:light-dark(#d3ddd7,#2a4236);--bubble:light-dark(#ffffff,#1d3329);--mine:light-dark(#dcefe6,#24503f);--bad:light-dark(#b3402a,#ef8a72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
-.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--forest);color:#f3f1ea}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,4.6vw,50px)}
-header p{margin:8px 0 0;max-width:62ch;color:#cfdcd4}
-.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:10px}
-.who{font-size:14px;color:#cfdcd4;max-width:34ch;margin:0}
-.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:20px;align-items:start}
-.hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--forest);color:#f3f1ea;border-radius:16px 16px 0 0;padding:10px 16px;font-size:14px}
-.hud b{font-family:Lora,Georgia,serif;font-size:22px;white-space:nowrap}
-.hud .k{color:#b9cbc1;font-size:13px;display:block;line-height:1.1}
-.hud .sent{color:#ffb39f}
-.dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold)}.dots i.on{background:var(--gold)}
-.phbtn{margin-left:auto;min-height:44px;border:0;border-radius:12px;background:var(--gold);color:#1a1a12;font-weight:600;padding:8px 16px;position:relative}
-.badge{position:absolute;top:-6px;right:-6px;background:#c8371e;color:#fff;border-radius:99px;font-size:12px;min-width:22px;height:22px;line-height:22px;text-align:center;padding:0 5px}
-.obj{background:var(--panel);border:1px solid var(--line);border-top:0;padding:8px 16px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between}
-.obj span{color:var(--soft)}
-#toast{color:var(--green);font-weight:600}
-.mapbox{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:10px;display:flex;justify-content:center}
-canvas{display:block;touch-action:manipulation;border-radius:8px;cursor:pointer}
-canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.help{font-size:13px;color:var(--soft);margin:8px 2px 0}
-.side{display:grid;gap:14px}
-.dlg{background:var(--bg);border:2px solid var(--forest);border-radius:16px;padding:16px;display:grid;gap:10px}
-:root[data-theme=dark] .dlg{border-color:var(--green)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dlg{border-color:var(--green)}}
-.dlg h3{font-size:24px}
-.dlg p{margin:0}
-.dlg .note{font-size:14px;background:var(--panel);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 8px 8px 0}
-.mail{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.opts{display:grid;gap:8px}
-button{font:inherit;cursor:pointer}
-.c{min-height:44px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.c:hover{border-color:var(--green)}
-.c .cost{font-size:13px;color:var(--soft);white-space:nowrap}
-.c.main{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.ph{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ph h3{font-size:18px;padding:10px 14px;background:var(--forest);color:#f3f1ea;display:flex;justify-content:space-between}
-.ph h3 span{font-family:Poppins,sans-serif;font-size:13px;font-weight:400;color:#cfdcd4}
-.feed{max-height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:92%;background:var(--bubble);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px}
-.m .f{display:block;font-size:13px;font-weight:600;color:var(--green)}
-.m .f.x{color:var(--bad)}
-.m.you{align-self:flex-end;background:var(--mine);border-radius:14px 14px 4px 14px}
-.m.sys{align-self:center;background:none;border:0;color:var(--soft);font-size:13px;text-align:center}
-.m .t{display:block;text-align:right;font-size:13px;color:var(--soft)}
-.wave{display:flex;align-items:center;gap:2px;height:20px;margin:3px 0}
-.wave i{display:block;width:3px;border-radius:2px;background:var(--green)}
-.go{display:flex;flex-wrap:wrap;gap:6px}
-.go p{width:100%;margin:0;font-size:13px;color:var(--soft)}
-.go button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:14px}
-#deb{display:none}
-#deb.on{display:block}
-.deb{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:clamp(20px,3vw,40px);margin-top:18px}
-.verdict{border-left:4px solid var(--gold);padding:4px 0 4px 16px;max-width:70ch}
-.verdict h2{font-size:clamp(28px,3.6vw,42px)}
-.verdict p{margin:8px 0 0}
-.deb h3{font-size:22px;margin-bottom:10px}
-.sig{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.sig li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
-.sig b{display:block}
-.pill{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap;background:var(--green);color:#fff}
-.pill.no{background:none;border:1px solid var(--bad);color:var(--bad)}
-.log{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.log li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.log li span{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-.prep{margin:0;padding-left:20px}.prep li{margin:5px 0}
-.about{background:var(--panel);border-top:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:clamp(20px,3vw,40px)}
-.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
-.about p{margin:0 0 10px}.about li{margin:0 0 6px}.about p.fine{margin:28px 0 0}.about a{color:var(--green);font-weight:600}
-:root[data-theme=dark] .about a{color:#6cc9a5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .about a{color:#6cc9a5}}
-.about h3{font-size:22px;margin-bottom:6px}
-.about ul{padding-left:20px;margin:0}
-.fine{font-size:13px;color:var(--soft);margin-top:24px}
-@media(max-width:980px){.game{grid-template-columns:minmax(0,1fr)}.feed{max-height:220px}}
-@media(max-width:520px){.hud b{font-size:18px}.mapbox{padding:4px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="band">
@@ -158,26 +67,31 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       </div>
       <div>
         <h3>About the project</h3>
-        <p>When You're the Target is an early prototype created by Anna Desmarais, a technology journalist and the founder of SecondLook. It's free to play, with no account needed, and the page itself doesn't collect your data.</p>
-        <p id="repo" hidden><a>See the code or send feedback on GitHub</a></p>
+        <p>When You're the Target is an early prototype created by Anna Desmarais, a technology journalist and the founder of SecondLook. It's free to play, with no account needed.</p>
+        <p>The page doesn't collect or store anything about you. It loads its fonts from Google Fonts and is hosted on GitHub Pages, so both services receive standard web requests.</p>
+        <p><a href="public.html">Try the family version</a></p>
+        <p id="repo" hidden><a>See the code on GitHub</a> · <a>Send feedback</a></p>
       </div>
     </div>
-    <p class="fine">This is a training exercise, not a deepfake detector. Its guidance is general, not legal or financial advice. Outcomes such as money recovered are simplified for the game; in real life recovery is never guaranteed.</p>
+    <p class="fine">This is a training exercise, not a deepfake detector. Its guidance is general, not legal, financial or security advice. Outcomes such as money recovered are simplified for the game; in real life recovery is never guaranteed.</p>
   </div>
 </section>
 
+<script src="engine.js"></script>
 <script>
+"use strict"; /* keeps the functions below inside the block instead of leaking onto window */
 {
+const {W,H,st,$,fmt,show,res,idle,msg,toast,log,press,once,interrupt,hud,end,pathColumn,focusMap,cx,rr,person}=TargetGame;
+
 /* ---------- map ---------- */
-const W=20,H=13,START={x:6,y:7};
 const OBJ=[
- {id:"desk",x:5,y:5,w:3,h:2,l:"Your desk",k:"desk"},
- {id:"sami",x:9,y:4,w:3,h:3,l:"Sami",k:"sami"},
- {id:"filing",x:1,y:3,w:1,h:3,l:"Supplier files",k:"filing"},
- {id:"notice",x:3,y:1,w:3,h:1,l:"Noticeboard",k:"notice"},
- {id:"coffee",x:16,y:1,w:3,h:1,l:"Kitchen",k:"coffee"},
- {id:"ines",x:15,y:8,w:3,h:2,l:"Inès",k:"ines"},
- {id:"dog",x:1,y:10,w:2,h:2,l:"Pistache",k:"dog"},
+ {id:"desk",x:5,y:5,w:3,h:2,l:"Your desk",go:"Use your desk",k:"desk"},
+ {id:"sami",x:9,y:4,w:3,h:3,l:"Sami",go:"Talk to Sami",k:"sami"},
+ {id:"filing",x:1,y:3,w:1,h:3,l:"Supplier files",go:"Open the supplier files",k:"filing"},
+ {id:"notice",x:3,y:1,w:3,h:1,l:"Noticeboard",go:"Read the noticeboard",k:"notice"},
+ {id:"coffee",x:16,y:1,w:3,h:1,l:"Kitchen",go:"Go into the kitchen",k:"coffee"},
+ {id:"ines",x:15,y:8,w:3,h:2,l:"Inès",go:"Talk to Inès",k:"ines"},
+ {id:"dog",x:1,y:10,w:2,h:2,l:"Pistache",go:"Say hello to Pistache",k:"dog"},
  {id:null,x:12,y:1,w:1,h:1,k:"printer"},
  {id:null,x:6,y:9,w:4,h:2,k:"table"},
  {id:null,x:16,y:3,w:2,h:1,k:"ktable"},
@@ -185,20 +99,7 @@ const OBJ=[
  {id:null,x:18,y:11,w:1,h:1,k:"plant"},
  {id:null,x:13,y:5,w:1,h:1,k:"plant"}
 ];
-const HOT=OBJ.filter(o=>o.id);
 const wall=(x,y)=>x===0||y===0||x===W-1||y===H-1||(x===14&&y>=7&&y!==10)||(y===7&&x>14);
-const blocked=[];
-for(let y=0;y<H;y++){blocked.push([]);for(let x=0;x<W;x++)blocked[y].push(wall(x,y))}
-OBJ.forEach(o=>{for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)blocked[y][x]=true});
-const inRect=(o,x,y)=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h;
-const adjTiles=o=>{const r=[];for(let y=o.y-1;y<=o.y+o.h;y++)for(let x=o.x-1;x<=o.x+o.w;x++){if(x<0||y<0||x>=W||y>=H||blocked[y][x])continue;const ortho=(x>=o.x&&x<o.x+o.w)||(y>=o.y&&y<o.y+o.h);if(ortho)r.push([x,y])}return r};
-function bfs(sx,sy,goals){
-  const key=(x,y)=>y*W+x,goal=new Set(goals.map(g=>key(g[0],g[1])));
-  const prev=new Map([[key(sx,sy),null]]),q=[[sx,sy]];
-  while(q.length){const [x,y]=q.shift();if(goal.has(key(x,y))){const p=[];let k=key(x,y);while(k!==key(sx,sy)){p.unshift([k%W,Math.floor(k/W)]);k=prev.get(k)}return p}
-    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||blocked[ny][nx]||prev.has(key(nx,ny)))continue;prev.set(key(nx,ny),key(x,y));q.push([nx,ny])}}
-  return null;
-}
 
 /* ---------- content ---------- */
 const ATT="+33 6 39 98 01 82";
@@ -223,68 +124,26 @@ const PREP=[
 const AFTER=[
  ["evidence","Saved the evidence (screenshots, exported chat, call times)"],
  ["log","Wrote an incident log while it was fresh"],
- ["report","Reported it (police pre-complaint, Cybermalveillance.gouv.fr in France)"],
+ ["report","Reported it (in France, through 17Cyber and a police complaint)"],
  ["team","Briefed the team that this number is not Julien"],
  ["valombrel","Warned Atelier Valombrel that someone is using its name"],
  ["roles","Agreed with Inès who handles what"]
 ];
 
-/* ---------- state ---------- */
-let st;
-const $=id=>document.getElementById(id);
-const fmt=t=>{const h=16+Math.floor(t/60),m=t%60;return h+":"+String(m).padStart(2,"0")};
-function fresh(){return{t:42,phase:"intro",f:{},sig:new Set(),log:[],pressure:0,unread:0,fired:{},queue:[],modal:false,px:START.x,py:START.y,dx:START.x,dy:START.y,path:[],steps:0,paid:false,paidAt:null,bankAt:null,confirmedAt:null,src:null,done:{}}}
-
-/* ---------- UI helpers ---------- */
-function hud(){
-  $("clock").textContent=fmt(st.t);
-  $("money").textContent=st.paid?"Sent "+fmt(st.paidAt):"Not sent";$("money").className=st.paid?"sent":"";
-  $("dots").innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<st.pressure?"on":""}"></i>`).join("");
-  const b=$("badge");b.hidden=!st.unread;b.textContent=st.unread;
-  $("objective").textContent=st.phase==="attack"?"A message from \"Julien\" wants €18,400 sent by 17:30. Work out what's really going on.":st.phase==="after"?`Attack confirmed at ${fmt(st.confirmedAt)}. Use the next hour well (until ${fmt(st.confirmedAt+60)}), then end the exercise.`:st.phase==="end"?"Exercise over. Your debrief is below the game.":"Read the briefing to start.";
-}
-let toastT;
-function toast(s){$("toast").textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").textContent="",5000)}
-function wave(seed){let s=seed,h="";for(let i=0;i<24;i++){s=s*16807%2147483647;h+=`<i style="height:${5+s%15}px"></i>`}return h}
-function msg(m){
-  const d=document.createElement("div"),t=fmt(st.t);
-  if(m.k==="sys"){d.className="m sys";d.textContent=t+" · "+m.x}
-  else if(m.k==="you"){d.className="m you";d.innerHTML=`${m.x}<span class="t">${t}</span>`}
-  else{d.className="m";d.innerHTML=`<span class="f${m.bad?" x":""}">${m.f}${m.v?" · voice message":""}</span>${m.v?`<div class="wave">${wave(m.x.length)}</div><span style="font-size:13px;color:var(--soft)">Transcript: </span>`:""}${m.x}<span class="t">${t}</span>`;if(m.k!=="call"){st.unread++;toast("New message from "+m.f)}}
-  $("feed").appendChild(d);$("feed").scrollTop=$("feed").scrollHeight;hud();
-}
-function log(s){st.log.push([fmt(st.t),s])}
-function sig(...k){k.forEach(x=>st.sig.add(x))}
-function press(n){st.pressure=Math.max(0,Math.min(5,st.pressure+n));hud()}
-
-function show(title,body,opts,modal){
-  st.modal=!!modal;$("dt").textContent=title;$("db").innerHTML=body;
-  $("do").innerHTML=opts.map((o,i)=>`<button class="c${o.main?" main":""}" data-i="${i}"><span>${o.l}</span>${o.c?`<span class="cost">${o.c} min</span>`:""}</button>`).join("");
-  $("do").querySelectorAll("button").forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];st.modal=false;o.f&&o.f();if(o.c)advance(o.c);hud();if(!o.f)idle()});
-}
-const res=(body,title)=>show(title||"",body,[{l:"Continue",main:1,f:idle}]);
-function idle(){
-  if(st.phase==="end")return;
-  if(st.queue.length){st.queue.shift()();return}
-  const near=nearHot(),endO=st.phase==="after"?[{l:"End the exercise",f:endGame}]:[];
-  if(near){show(near.l,"<p>Press E, or use the button below.</p>",[{l:({desk:"Use your desk",sami:"Talk to Sami",ines:"Talk to Inès",filing:"Open the supplier files",notice:"Read the noticeboard",coffee:"Go into the kitchen",dog:"Say hello to Pistache"})[near.id],main:1,f:()=>interact(near.id)}].concat(endO));return}
-  show(st.phase==="after"?"The first hour":"Friday afternoon",st.phase==="after"?"<p>The attack is confirmed. Think about evidence, reporting, your team and anyone else being impersonated. Walk to people and places, or use your phone.</p>":"<p>Walk up to someone or something to interact, or check your phone. Every action costs a few minutes of game time.</p>",st.phase==="after"?[{l:"End the exercise",f:endGame}]:[]);
-}
-function interrupt(fn){st.queue.push(fn)}
+/* ---------- scoring ---------- */
+/* a warning sign only counts if you acted on it while the attack was still live */
+function sig(...k){if(st.phase==="attack")k.forEach(x=>st.sig.add(x))}
+/* first-hour steps still open; the exercise ends when none are left */
+function left(){return AFTER.filter(([k])=>!st.done[k]&&!(k==="evidence"&&st.f.lost)).length+(st.paid&&!st.bankAt?1:0)}
 
 /* ---------- time & events ---------- */
-function advance(n){
-  for(let i=0;i<n&&st.phase!=="end";i++){st.t++;events()}
-  hud();
-}
-function once(k){if(st.fired[k])return false;st.fired[k]=1;return true}
 function events(){
   const t=st.t,A=st.phase==="attack";
   if(t>=42&&once("iban"))msg({f:ATT,bad:1,x:"Atelier Valombrel, €18,400. They've changed banks, use this one: FR76 3000 4000 0500 0012 3456 789. Before 17:30 please. Thanks!"});
   if(t>=52&&A&&!st.paid&&once("n1")){msg({f:ATT,bad:1,x:"Did you get my message? Need it done by 17:30."});press(1)}
   if(t>=60&&A&&!st.paid&&once("n2")){msg({f:ATT,bad:1,v:1,x:"Camille, I'm counting on you. If this slips, we lose the Lyon order. I'll take full responsibility."});press(1)}
-  if(t>=65&&once("email")){st.f.emailIn=1;toast("New email on your computer: Atelier Valombrel")}
-  if(t>=70&&A&&once("samiev"))interrupt(samiEvent);
+  if(t>=65&&once("email")){st.f.emailIn=1;if(A)st.f.emailLive=1;toast("New email on your computer: Atelier Valombrel")}
+  if(t>=70&&A&&!st.paid&&once("samiev"))interrupt(samiEvent);
   if(t>=75&&A&&!st.paid&&once("video"))interrupt(videoCall);
   if(t>=90&&A&&once("cut")){if(!st.paid){sig("urgency");msg({f:ATT,bad:1,v:1,x:"Cut-off's passed. You've cost us this contract. Pay first thing Monday, and don't tell anyone."});press(1)}}
   if(A&&st.f.inesAt!=null&&t>=Math.max(st.f.inesAt+8,78)&&once("inesok")){msg({f:"Julien (team group)",x:"Not me! I never sent anything, my phone's been in my pocket all day. Don't pay. Thanks Inès, thanks Camille."});confirm("ines")}
@@ -294,7 +153,8 @@ function events(){
 }
 function confirm(src){
   if(st.phase!=="attack")return;
-  st.phase="after";st.src=src;st.confirmedAt=st.t;if(!st.paid)sig("urgency");
+  if(!st.paid)sig("urgency");
+  st.phase="after";st.src=src;st.confirmedAt=st.t;
   log("Attack confirmed ("+({ines:"via Inès and the team group",julien:"by the real Julien",valombrel:"by Atelier Valombrel",late:"by chance, at 18:00"})[src]+")");
   interrupt(()=>show("It was never Julien",`<p>${st.paid?"The €18,400 has already gone. Every minute now counts for the bank.":"Nothing has been paid. The attacker may try again, though, and they may be targeting others."}</p><p class="note">The first hour starts now (until ${fmt(st.confirmedAt+60)}). What would a prepared team do?</p>`,[{l:"Continue",main:1,f:idle}],true));
   hud();
@@ -309,7 +169,7 @@ function samiEvent(){
 }
 function videoCall(){
   show("Incoming video call",`<p><b>${ATT}</b> is video-calling you. Julien's face appears, blurry and freezing in places, with hall noise behind him. "Camille! The connection here is terrible. Did you send it?"</p>`,[
-   {l:"\"Yes, I'm sending it now.\"",f:()=>{press(1);st.f.promised=1;log("Promised to pay on the video call");res("<p>He smiles and drops the call. Seeing his face felt like proof.</p><p class=\"note\">It isn't. Faces and voices can both be faked live, and a 'bad connection' covers the glitches.</p>")}},
+   {l:"\"Yes, I'm sending it now.\"",f:()=>{press(1);log("Promised to pay on the video call");res("<p>He smiles and drops the call. Seeing his face felt like proof.</p><p class=\"note\">It isn't. Faces and voices can both be faked live, and a 'bad connection' covers the glitches.</p>")}},
    {l:"\"I'll call you straight back on your usual number.\"",f:()=>{sig("video","channel");log("Cut the video call to call back on the usual number");res("<p>\"My phone's dead, I told you!\" The call drops mid-sentence.</p><p class=\"note\">Moving to a channel you control is the one test an impostor can't pass.</p>")}},
    {l:"Ask him for the company code word",f:()=>{log("Asked for a code word that doesn't exist");res("<p>You realise there isn't one. Atelier Corvenelle never agreed a code word. He laughs: \"What code word? Camille, please.\"</p><p class=\"note\">A code word only works if it was agreed in advance, in person.</p>")}}],true);
 }
@@ -318,7 +178,7 @@ function videoCall(){
 function callJulien(){
   sig("voice","channel");
   if(st.phase==="after")return res("<p>Julien: \"Thanks for catching this. Do what needs doing and keep me posted. I'll call the bank too if you need me.\"</p>","Julien");
-  if(st.t<80){log("Called Julien's saved number: voicemail");return show("Julien's saved number","<p>Voicemail. (He's speaking on a panel at the fair until 17:15.)</p>",[
+  if(st.t<75){log("Called Julien's saved number: voicemail");return show("Julien's saved number","<p>Voicemail. (He's speaking on a panel at the fair until 17:15.)</p>",[
     {l:"Leave a voicemail: \"Did you ask me to pay Valombrel? Call me back.\"",c:1,f:()=>{if(st.f.vm==null)st.f.vm=st.t;log("Left Julien a voicemail");res("<p>Message left. Now you wait, or find another way to check.</p>")}},
     {l:"Hang up",f:idle}])}
   log("Reached the real Julien on his saved number");msg({k:"call",f:"Julien (saved number)",x:"\"Camille? No, I never sent you anything. My phone's been in my pocket all day. Don't pay!\""});confirm("julien");idle();
@@ -346,14 +206,13 @@ function bankCall(){
 }
 function interact(id){
   const A=st.phase==="attack",X=st.phase==="after";
-  if(st.phase==="intro"||st.phase==="end")return;
   const I={
   desk:()=>show("Your desk","<p>Computer on the left, landline on the right.</p>",[{l:"Use the computer",f:I.pc},{l:"Use the landline",f:I.land},{l:"Step away",f:idle}]),
   pc:()=>{const o=[{l:"Check email",c:1,f:I.mail}];
     if(A&&!st.paid)o.push({l:"Open the bank portal",f:()=>show("Bank portal","<p>New payee: Atelier Valombrel, FR76 3000 4000 0500 0012 3456 789. Amount €18,400.</p><p class=\"note\">Your bank lets one person approve this alone.</p>",[{l:"Send the payment",c:3,f:pay},{l:"Not yet",f:I.pc}])});
     if(st.paid)o.push({l:"Check the payment",c:1,f:()=>res(`<p>€18,400 sent at ${fmt(st.paidAt)}. Status: ${st.bankAt?"recall requested":"completed"}.</p>`,"Bank portal")});
     if(X){if(!st.done.log)o.push({l:"Write an incident log: times, messages, who did what",c:5,f:()=>{st.done.log=1;log("Wrote the incident log");res("<p>Two pages: every message with its time, the numbers used, the fake domain, who did what. Exactly what the bank, police and insurer will ask for.</p>","Incident log")}});
-      if(!st.done.report)o.push({l:"Report online (police pre-complaint, Cybermalveillance.gouv.fr)",c:8,f:()=>{st.done.report=1;log("Reported the attack online");res(`<p>Report filed with your evidence attached. You note the reference number${st.paid?" for the bank":""}.</p>`,"Report")}})}
+      if(!st.done.report)o.push({l:"Report it online (17Cyber, then a police complaint)",c:8,f:()=>{st.done.report=1;log("Reported the attack online");res(`<p>Report filed with your evidence attached. You note the reference number${st.paid?" for the bank":""}.</p>`,"Report")}})}
     o.push({l:"Back",f:I.desk});show("Computer","<p>Email and the bank portal are open.</p>",o)},
   mail:()=>{if(!st.f.emailIn)return res("<p>Nothing new. A newsletter and a delivery note.</p>","Inbox");
     st.f.emailRead=1;show("Inbox",`<div class="mail"><b>From:</b> Atelier Valombrel &lt;comptabilite@atelier-valombrel.example&gt;<br><b>Subject:</b> Updated bank details<br><br>Following our change of bank, please use the details below for all payments, starting with today's deposit.<br>FR76 3000 4000 0500 0012 3456 789<br><br>Claire Martin, Accounts · 04 65 71 09 99</div>`,[
@@ -384,7 +243,7 @@ function interact(id){
   filing:()=>{const r=()=>res("<div class=\"mail\"><b>Atelier Valombrel, Lyon</b>, supplier since 2016<br>Bank: FR76 1820 6000 4512 3400 0098 761 (unchanged since 2016)<br>Terms: invoiced monthly, paid at 30 days<br>Accounts: Claire Martin · 04 65 71 01 23<br>comptabilite@ateliervalombrel.example</div><p class=\"note\">Different bank, different number, and Valombrel never asks for deposits.</p>","Supplier file");
     if(st.f.file)return r();show("Supplier files","<p>A grey cabinet, one folder per supplier.</p>",[{l:"Pull the Atelier Valombrel file",c:1,f:()=>{st.f.file=1;sig("payee");log("Checked the Valombrel supplier file");r()}},{l:"Leave",f:idle}])},
   notice:()=>show("Noticeboard","<p>A lunch rota, a fire drill notice and two things worth reading.</p>",[
-    {l:"Read the payments procedure",c:1,f:()=>{st.f.proc=1;sig("authority");log("Read the payments procedure");res("<div class=\"mail\"><b>Payments (2019)</b><br>Supplier invoices are paid on Fridays.<br>Julien or Inès approve anything over €5,000.</div><p class=\"note\">So Inès should approve this one anyway. Nothing about checking changed bank details, and no code word.</p>")}},
+    {l:"Read the payments procedure",c:1,f:()=>{sig("authority");log("Read the payments procedure");res("<div class=\"mail\"><b>Payments (2019)</b><br>Supplier invoices are paid on Fridays.<br>Julien or Inès approve anything over €5,000.</div><p class=\"note\">So Inès should approve this one anyway. Nothing about checking changed bank details, and no code word.</p>")}},
     {l:"Look at the poster",c:1,f:()=>res("<p>\"Follow us @atelier_corvenelle! Happy 5th birthday, Pistache!\" with a photo of the dog, the team and Julien.</p><p class=\"note\">Public posts give attackers names, faces, voices and the answers to 'personal' questions.</p>")},
     {l:"Leave",f:idle}]),
   coffee:()=>show("Kitchen","<p>The coffee machine hums.</p>",[{l:"Make a coffee and take a breath",c:2,f:()=>{press(-1);log("Took two minutes to breathe");res("<p>Nothing about this gets worse in two minutes, except the pressure someone else is putting on you.</p>","Kitchen")}},{l:"Leave",f:idle}]),
@@ -405,131 +264,61 @@ function outcome(){
   const d=st.bankAt-st.paidAt;
   return d<=60?{h:"Money sent, then frozen in time.",p:`You called the fraud line ${d} minutes after paying. In this scenario the receiving account is frozen and most of the money comes back. In real life that's never guaranteed.`}:{h:"Money sent, partly recovered.",p:`The fraud line got the call ${d} minutes after the transfer. In this scenario part of the money has already moved on.`};
 }
-function endGame(){
-  if(st.phase==="end")return;
-  if(st.phase==="attack")log("Ended before the attack was confirmed");
-  st.phase="end";st.path=[];hud();
+function debrief(){
   const o=outcome();
-  const sg=Object.entries(SIGNALS).map(([k,s])=>`<li><span class="pill${st.sig.has(k)?"":" no"}">${st.sig.has(k)?"Acted on":"Missed"}</span><div><b>${s.n}</b>${s.w}</div></li>`).join("");
+  /* the email and the video call only reach you if the attack is still live when they arrive */
+  const seen=k=>k==="email"?st.f.emailLive:k==="video"?st.fired.video:true;
+  const sg=Object.entries(SIGNALS).map(([k,s])=>{const on=st.sig.has(k),y=seen(k);return`<li><span class="pill${on?"":y?" no":" na"}">${on?"Acted on":y?"Missed":"Not seen"}</span><div><b>${s.n}</b>${s.w}</div></li>`}).join("");
   const af=AFTER.map(([k,n])=>`<li><span class="pill${st.done[k]?"":" no"}">${st.done[k]?"Done":"Not done"}</span><div><b>${n}</b></div></li>`).join("")
    +(st.paid?`<li><span class="pill${st.bankAt?"":" no"}">${st.bankAt?"Done":"Not done"}</span><div><b>Called the bank's fraud line</b>The single most time-sensitive step after a payment.</div></li>`:"")
    +(st.f.lost?`<li><span class="pill no">Mistake</span><div><b>Deleted the chat before saving it</b>The evidence the bank and police need went with it.</div></li>`:"")
    +(st.f.trap?`<li><span class="pill no">Mistake</span><div><b>Called the number in the fake email</b>It led straight back to the attackers.</div></li>`:"");
-  $("debw").innerHTML=`<div class="verdict"><h2>${o.h}</h2><p>${o.p}</p></div><div class="deb">
+  return`<div class="verdict"><h2>${o.h}</h2><p>${o.p}</p></div><div class="deb">
    <div><h3>The eight warning signs</h3><ul class="sig">${sg}</ul></div>
    <div><h3>The first hour</h3><ul class="sig">${af}</ul><h3 style="margin-top:22px">Set up before next Friday</h3><ol class="prep">${PREP.map(p=>`<li>${p}</li>`).join("")}</ol></div>
-   <div><h3>Your path</h3><ul class="log">${st.log.map(l=>`<li><span>${l[0]}</span>${l[1]}</li>`).join("")}</ul><p><button class="c main" id="again" style="margin-top:16px">Play again and try another path</button></p></div></div>`;
-  $("deb").classList.add("on");$("again").onclick=()=>{$("deb").classList.remove("on");start()};
-  show("Exercise over","<p>Your debrief is just below the game.</p>",[{l:"Go to the debrief",main:1,f:()=>$("deb").scrollIntoView({behavior:"smooth"})},{l:"Play again",f:()=>{$("deb").classList.remove("on");start()}}]);
-  $("deb").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+   ${pathColumn("Your path")}</div>`;
 }
-
-/* ---------- movement ---------- */
-function nearHot(){return HOT.find(o=>adjTiles(o).some(([x,y])=>x===st.px&&y===st.py))}
-function stepTo(x,y){
-  st.px=x;st.py=y;st.steps++;
-  if(st.steps%5===0&&st.phase!=="intro")advance(1);
-}
-function tryMove(dx,dy){
-  if(st.modal||st.phase==="intro"||st.phase==="end")return;
-  const nx=st.px+dx,ny=st.py+dy;st.path=[];
-  if(nx<0||ny<0||nx>=W||ny>=H||blocked[ny][nx])return;
-  stepTo(nx,ny);arrive();
-}
-function arrive(){const n=nearHot();if(st.queue.length&&!st.modal){idle();return}if(n&&!st.modal)interact(n.id);else if(!st.modal&&!n)idle()}
-function walkTo(goals,then){
-  if(st.modal||st.phase==="intro"||st.phase==="end")return;
-  if(goals.some(([x,y])=>x===st.px&&y===st.py)){then&&then();return}
-  const p=bfs(st.px,st.py,goals);if(!p)return;st.path=p;st.then=then;
-}
-function goHot(o){walkTo(adjTiles(o),()=>interact(o.id))}
-let lastStep=0;
-function tick(ts){
-  if(st.path.length&&ts-lastStep>95){lastStep=ts;const [x,y]=st.path.shift();stepTo(x,y);
-    if(st.queue.length&&!st.modal){st.path=[];idle()}
-    else if(!st.path.length){const th=st.then;st.then=null;th?th():arrive()}}
-  const k=matchMedia("(prefers-reduced-motion: reduce)").matches?1:.35;
-  st.dx+=(st.px-st.dx)*k;st.dy+=(st.py-st.dy)*k;
-  draw();requestAnimationFrame(tick);
-}
+function endGame(){end(debrief)}
 
 /* ---------- drawing ---------- */
-const cv=$("cv"),cx=cv.getContext("2d");let T=32;
-function dark(){const a=document.documentElement.dataset.theme;return a?a==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
-function pal(){return dark()?{floor:"#20352b",floor2:"#263f33",tile:"#1b2e25",wall:"#0a1611",wood:"#6b5a3c",woodE:"#4d4029",metal:"#3f5148",ink:"#e8efe9",label:"#0e1c16",cork:"#7a5a35"}:{floor:"#e4ebe5",floor2:"#eef2ec",tile:"#d9e3dc",wall:"#1A3A2E",wood:"#d8c39a",woodE:"#b49a6a",metal:"#9aa8a1",ink:"#14231d",label:"#ffffff",cork:"#c79a5f"}}
-function resize(){
-  const box=$("mapbox"),avail=box.clientWidth-20;T=Math.max(14,Math.min(46,Math.floor(avail/W)));
-  const d=devicePixelRatio||1;cv.style.width=T*W+"px";cv.style.height=T*H+"px";cv.width=T*W*d;cv.height=T*H*d;cx.setTransform(d,0,0,d,0,0);
+function drawObject(o,x,y,w,h,p,P,T){
+  if(o.k==="desk"||o.k==="sami"||o.k==="ines"){const dy=o.k==="sami"?y+T:o.k==="ines"?y+T:y,dh=o.k==="desk"?h:T*(o.k==="sami"?2:1);
+    rr(x+p,dy+p,w-2*p,dh-2*p,T*.12,P.wood,P.woodE);
+    rr(x+T*.4,dy+T*.2,T*1.1,T*.5,T*.06,"#23302a");rr(x+T*.5,dy+T*.27,T*.9,T*.34,T*.04,"#5fb38f");
+    if(o.k==="desk"){rr(x+w-T*.85,dy+T*.25,T*.5,T*.4,T*.08,"#3b4a43");rr(x+T*.6,dy+T*1.15,T*1.2,T*.35,T*.06,P.metal)}
+    if(o.k==="sami")person(o.x+1,o.y,"#4f78a8","#3a2a1e");
+    if(o.k==="ines")person(o.x+1,o.y,"#a85a3c","#1d1d1d");}
+  else if(o.k==="filing"){rr(x+p,y+p,w-2*p,h-2*p,T*.08,P.metal,P.woodE);for(let i=1;i<3;i++){cx.fillStyle=P.ink;cx.fillRect(x+T*.2,y+i*T,T*.6,Math.max(1,T/18))}}
+  else if(o.k==="notice"){rr(x+p,y+T*.15,w-2*p,h-T*.3,T*.06,P.cork);["#fff","#f6e7a1","#cfe8dc","#fff"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(x+T*(.3+i*.65),y+T*.28,T*.45,T*.42)})}
+  else if(o.k==="coffee"){rr(x+p,y+p,w-2*p,h-2*p,T*.08,P.metal);rr(x+T*1.2,y+T*.12,T*.6,T*.7,T*.08,"#2b2b2b");cx.fillStyle="#D4A843";cx.fillRect(x+T*1.4,y+T*.5,T*.2,T*.2)}
+  else if(o.k==="dog"){cx.fillStyle="#7c5a3a";cx.beginPath();cx.ellipse(x+w/2,y+h/2,w*.42,h*.36,0,0,7);cx.fill();cx.fillStyle="#c9925a";cx.beginPath();cx.ellipse(x+w/2,y+h/2,w*.26,h*.18,0,0,7);cx.fill();cx.beginPath();cx.arc(x+w*.72,y+h*.42,T*.22,0,7);cx.fill();cx.fillStyle="#7c5a3a";cx.beginPath();cx.ellipse(x+w*.8,y+h*.32,T*.08,T*.14,.4,0,7);cx.fill()}
+  else if(o.k==="printer"){rr(x+p,y+T*.2,w-2*p,h-T*.4,T*.08,P.metal);cx.fillStyle="#fff";cx.fillRect(x+T*.3,y+T*.12,T*.4,T*.2)}
+  else if(o.k==="table"||o.k==="ktable"){rr(x+p,y+p,w-2*p,h-2*p,T*.3,P.wood,P.woodE)}
+  else if(o.k==="plant"){cx.fillStyle="#2E8B6A";cx.beginPath();cx.arc(x+T/2,y+T/2,T*.36,0,7);cx.fill();cx.fillStyle="#3fae85";cx.beginPath();cx.arc(x+T*.42,y+T*.42,T*.18,0,7);cx.fill()}
 }
-const roMap=new ResizeObserver(resize);roMap.observe($("mapbox"));
-function rr(x,y,w,h,r,fill,stroke){cx.beginPath();cx.roundRect(x,y,w,h,r);if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=Math.max(1,T/16);cx.stroke()}}
-function person(tx,ty,col,hair){const x=(tx+.5)*T,y=(ty+.5)*T;
-  cx.fillStyle="rgba(0,0,0,.18)";cx.beginPath();cx.ellipse(x,y+T*.34,T*.32,T*.1,0,0,7);cx.fill();
-  rr(x-T*.3,y-T*.05,T*.6,T*.42,T*.18,col);
-  cx.fillStyle="#e9c9a8";cx.beginPath();cx.arc(x,y-T*.18,T*.2,0,7);cx.fill();
-  cx.fillStyle=hair;cx.beginPath();cx.arc(x,y-T*.24,T*.2,Math.PI,0);cx.fill();}
-function draw(){
-  const P=pal(),near=st.phase==="end"?null:nearHot();
-  cx.clearRect(0,0,T*W,T*H);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    const kitchen=x>=15&&y<=4,office=x>=15&&y>=8;
-    cx.fillStyle=wall(x,y)?P.wall:kitchen?((x+y)%2?P.tile:P.floor2):office?P.floor2:P.floor;cx.fillRect(x*T,y*T,T+.5,T+.5);
-  }
-  cx.fillStyle="#8fc1d8";for(const x of [7,8,9])cx.fillRect(x*T+T*.1,(H-1)*T+T*.35,T*.8,T*.3);
-  for(const o of OBJ){const x=o.x*T,y=o.y*T,w=o.w*T,h=o.h*T,p=T*.08;
-    if(o.k==="desk"||o.k==="sami"||o.k==="ines"){const dy=o.k==="sami"?y+T:o.k==="ines"?y+T:y,dh=o.k==="desk"?h:T*(o.k==="sami"?2:1);
-      rr(x+p,dy+p,w-2*p,dh-2*p,T*.12,P.wood,P.woodE);
-      rr(x+T*.4,dy+T*.2,T*1.1,T*.5,T*.06,"#23302a");rr(x+T*.5,dy+T*.27,T*.9,T*.34,T*.04,"#5fb38f");
-      if(o.k==="desk"){rr(x+w-T*.85,dy+T*.25,T*.5,T*.4,T*.08,"#3b4a43");rr(x+T*.6,dy+T*1.15,T*1.2,T*.35,T*.06,P.metal)}
-      if(o.k==="sami")person(o.x+1,o.y,"#4f78a8","#3a2a1e");
-      if(o.k==="ines")person(o.x+1,o.y-0+0,"#a85a3c","#1d1d1d");}
-    else if(o.k==="filing"){rr(x+p,y+p,w-2*p,h-2*p,T*.08,P.metal,P.woodE);for(let i=1;i<3;i++){cx.fillStyle=P.ink;cx.fillRect(x+T*.2,y+i*T,T*.6,Math.max(1,T/18))}}
-    else if(o.k==="notice"){rr(x+p,y+T*.15,w-2*p,h-T*.3,T*.06,P.cork);["#fff","#f6e7a1","#cfe8dc","#fff"].forEach((c,i)=>{cx.fillStyle=c;cx.fillRect(x+T*(.3+i*.65),y+T*.28,T*.45,T*.42)})}
-    else if(o.k==="coffee"){rr(x+p,y+p,w-2*p,h-2*p,T*.08,P.metal);rr(x+T*1.2,y+T*.12,T*.6,T*.7,T*.08,"#2b2b2b");cx.fillStyle="#D4A843";cx.fillRect(x+T*1.4,y+T*.5,T*.2,T*.2)}
-    else if(o.k==="dog"){cx.fillStyle="#7c5a3a";cx.beginPath();cx.ellipse(x+w/2,y+h/2,w*.42,h*.36,0,0,7);cx.fill();cx.fillStyle="#c9925a";cx.beginPath();cx.ellipse(x+w/2,y+h/2,w*.26,h*.18,0,0,7);cx.fill();cx.beginPath();cx.arc(x+w*.72,y+h*.42,T*.22,0,7);cx.fill();cx.fillStyle="#7c5a3a";cx.beginPath();cx.ellipse(x+w*.8,y+h*.32,T*.08,T*.14,.4,0,7);cx.fill()}
-    else if(o.k==="printer"){rr(x+p,y+T*.2,w-2*p,h-T*.4,T*.08,P.metal);cx.fillStyle="#fff";cx.fillRect(x+T*.3,y+T*.12,T*.4,T*.2)}
-    else if(o.k==="table"||o.k==="ktable"){rr(x+p,y+p,w-2*p,h-2*p,T*.3,P.wood,P.woodE)}
-    else if(o.k==="plant"){cx.fillStyle="#2E8B6A";cx.beginPath();cx.arc(x+T/2,y+T/2,T*.36,0,7);cx.fill();cx.fillStyle="#3fae85";cx.beginPath();cx.arc(x+T*.42,y+T*.42,T*.18,0,7);cx.fill()}
-  }
-  if(near){cx.strokeStyle="#D4A843";cx.lineWidth=Math.max(2,T/10);cx.beginPath();cx.roundRect(near.x*T+1,near.y*T+1,near.w*T-2,near.h*T-2,T*.15);cx.stroke()}
-  person(st.dx,st.dy,"#2E8B6A","#6b3f22");
-  cx.fillStyle="#D4A843";cx.beginPath();cx.arc((st.dx+.5)*T,(st.dy+.5)*T+T*.2,T*.06+1,0,7);cx.fill();
-  const showAll=T>=32;cx.font=`600 13px Poppins, system-ui, sans-serif`;cx.textBaseline="middle";
-  for(const o of HOT){if(!showAll&&o!==near)continue;const tw=cx.measureText(o.l).width+12;let lx=o.x*T+o.w*T/2-tw/2,ly=o.y*T-2-9;
-    if(ly<2)ly=(o.y+o.h)*T+2;lx=Math.max(2,Math.min(T*W-tw-2,lx));
-    rr(lx,ly,tw,18,9,o===near?"#D4A843":P.label);cx.fillStyle=o===near?"#1a1a12":P.ink;cx.fillText(o.l,lx+6,ly+9.5)}
-}
-
-/* ---------- input ---------- */
-const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0],W:[0,-1],S:[0,1],A:[-1,0],D:[1,0]};
-document.addEventListener("keydown",e=>{
-  const tag=(document.activeElement||{}).tagName;if(tag==="INPUT"||tag==="TEXTAREA")return;
-  const onGame=document.activeElement===cv||document.activeElement===document.body;
-  if(keys[e.key]&&onGame){e.preventDefault();tryMove(...keys[e.key])}
-  else if((e.key==="e"||e.key==="E"||(e.key===" "&&onGame))&&!st.modal){const n=nearHot();if(n){e.preventDefault();interact(n.id)}}
-});
-cv.addEventListener("click",e=>{
-  const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/T),y=Math.floor((e.clientY-r.top)/T);
-  const o=HOT.find(h=>inRect(h,x,y));
-  if(o)goHot(o);else if(x>=0&&y>=0&&x<W&&y<H&&!blocked[y][x])walkTo([[x,y]]);
-  cv.focus({preventScroll:true});
-});
-$("phbtn").onclick=()=>{if(st.phase==="attack"||st.phase==="after"){if(!st.modal)interact("phone")}};
-$("goto").innerHTML="<p>Go to:</p>"+HOT.map(o=>`<button data-id="${o.id}">${o.l}</button>`).join("");
-$("goto").querySelectorAll("button").forEach(b=>b.onclick=()=>goHot(HOT.find(o=>o.id===b.dataset.id)));
 
 /* ---------- start ---------- */
-function start(){
-  st=fresh();$("feed").innerHTML="";hud();resize();
-  show("Briefing",`<p>It's Friday, 16:42. You're Camille, office manager at Atelier Corvenelle. Julien, the owner, is at a trade fair in Milan all day. Inès, the co-founder, is in her office; Sami handles suppliers.</p><p class="note">There's no single right path. Walk around, talk to people, use your phone and computer. The scenario runs for about an hour of game time, and the clock only moves when you walk or act.</p>`,[{l:"Start",main:1,f:()=>{
-    st.phase="attack";hud();
-    msg({f:ATT,bad:1,v:1,x:"Camille, it's Julien. My phone died, I'm on a colleague's. The Lyon order closes tonight and Valombrel want the deposit before the bank cut-off. Sending details now. Keep this between us until it's signed, OK? You're a star."});
-    events();idle();cv.focus({preventScroll:true});}}]);
-}
-start();requestAnimationFrame(tick);
-/* On GitHub Pages, link to the repository this page is published from */
-const host=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split("/")[1];
-if(host&&repo){$("repo").hidden=false;$("repo").firstElementChild.href=`https://github.com/${host[1]}/${repo}`}
+TargetGame.run({
+  hour:16,start:{x:6,y:7},objects:OBJ,wall,
+  state:()=>({t:42,sig:new Set(),paid:false,paidAt:null,bankAt:null,confirmedAt:null,src:null}),
+  hud(){$("money").textContent=st.paid?"Sent "+fmt(st.paidAt):"Not sent";$("money").className=st.paid?"sent":""},
+  objective:()=>st.phase==="attack"?"\"Julien\" called: he wants €18,400 sent by 17:30. Work out what's really going on.":`Attack confirmed at ${fmt(st.confirmedAt)}. Use the next hour well (until ${fmt(st.confirmedAt+60)}). The exercise ends when you've done all you can.`,
+  minute:events,
+  interact,
+  extra:()=>st.phase==="after"?[{l:"End the exercise",f:endGame}]:[],
+  idle:()=>st.phase==="after"?["The first hour","<p>The attack is confirmed. Think about evidence, reporting, your team and anyone else being impersonated. Walk to people and places, or use your phone.</p>"]:["Friday afternoon","<p>Walk up to someone or something to interact, or check your phone. Every action costs a few minutes of game time.</p>"],
+  wrapUp(){if(st.phase!=="after"||left())return false;show("Nothing left to do","<p>You've taken every first-hour step you could. Time to see how it went.</p>",[{l:"See the debrief",main:1,f:endGame}],true);return true},
+  floor(x,y,P){const kitchen=x>=15&&y<=4,office=x>=15&&y>=8;return kitchen?((x+y)%2?P.tile:P.floor2):office?P.floor2:P.floor},
+  decor(P,T){cx.fillStyle="#8fc1d8";for(const x of [7,8,9])cx.fillRect(x*T+T*.1,(H-1)*T+T*.35,T*.8,T*.3)},
+  drawObject,
+  briefing:["Briefing",`<p>It's Friday, 16:42. You're Camille, office manager at Atelier Corvenelle. Julien, the owner, is at a trade fair in Milan all day. Inès, the co-founder, is in her office; Sami handles suppliers.</p><p class="note">There's no single right path. Walk around, talk to people, use your phone and computer. The scenario runs for about an hour of game time, and the clock only moves when you walk or act.</p>`],
+  begin(){
+    st.phase="attack";
+    const said="\"Camille, it's Julien. My phone died, I'm on a colleague's. The Lyon order closes tonight and Valombrel want the deposit before the bank cut-off. Sending details now. Keep this between us until it's signed, OK? You're a star.\"";
+    msg({k:"call",f:ATT,bad:1,x:said});
+    show("Incoming call",`<p><b>${ATT}</b> is calling you on WhatsApp. It's Julien's voice, with hall noise behind him.</p><p>${said}</p><p>He hangs up before you can ask anything.</p>`,[{l:"Continue",main:1,f:()=>{events();idle();focusMap()}}],true);
+  }
+});
 }
 </script>
 </body>
